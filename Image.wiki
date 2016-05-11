@@ -1,0 +1,153 @@
+== IMAGE== 
+
+Draws an image, with optional scaling, borders, and color keying.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | image
+| bgcolor="white" | [image!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | upper-left-point
+| bgcolor="white" | [pair!]
+| bgcolor="white" | Optional
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | upper-right-point
+| bgcolor="white" | [pair!]
+| bgcolor="white" | Optional; this is the lower-right point if only two points are provided
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | lower-left-point
+| bgcolor="white" | [pair!]
+| bgcolor="white" | Optional
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | lower-right-point
+| bgcolor="white" | [pair!]
+| bgcolor="white" | Optional
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | key-color
+| bgcolor="white" | [tuple!]
+| bgcolor="white" | Optional; color to be rendered as transparent
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | border
+| bgcolor="white" | [word!]
+| bgcolor="white" | Optional; must be the word '''border'''
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | pattern-mode
+| bgcolor="white" | [word!]
+| bgcolor="white" | Optional
+| bgcolor="white" | can be '''reflect''' or '''repeat'''
+|- 
+| bgcolor="white" | pattern-x
+| bgcolor="white" | [integer!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | pattern-y
+| bgcolor="white" | [integer!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | pattern-w
+| bgcolor="white" | [integer!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | pattern-h
+| bgcolor="white" | [integer!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|}
+<br>'''Notes and Examples'''
+<p>A normal image:</p>
+
+image logo.gif
+
+[[images/IMAGE-1.png|IMAGE example 1]]
+
+<br>
+<p>An image at a specific location:</p>
+
+image logo.gif 100x100
+
+[[images/IMAGE-2.png|IMAGE example 2]]
+
+<br>
+<p>An scaled image at a specific location:</p>
+
+image logo.gif 100x100 300x200
+
+[[images/IMAGE-3.png|IMAGE example 3]]
+
+<br>
+<p>An image with a border using line attributes.</p>
+
+pen yellow line-width 5 line-pattern red 5 5
+image logo.gif 100x100 border
+
+[[images/IMAGE-4.png|IMAGE example 4]]
+
+<br>
+<p>An image with a patterened border and a key color.</p>
+
+pen yellow line-width 5 line-pattern red 5 5
+image logo.gif 100x100 254.254.254 border
+
+[[images/IMAGE-5.png|IMAGE example 5]]
+
+<br>
+<p>An image used as pattern fill in REPEAT mode. The first two integers are offset of the pattern the next two defines virtual pattern width and height.</p>
+<p>(In this case the logo.gif image has size 100x24 pixels so given the specified virtual pattern width and height it will be rendered in 6 rows and 5 columns.)</p>
+
+<pre>
+line-width 3
+pen yellow
+image logo.gif 100x100 300x300 border repeat 0 0 500 144
+</pre>
+
+[[images/IMAGE-6.png|IMAGE example 6]]
+
+<br>
+<p>The same pattern fill but with shifted offset.</p>
+
+<pre>
+line-width 3
+pen yellow
+image logo.gif 100x100 300x300 border repeat 50 12 500 144
+</pre>
+
+[[images/IMAGE-7.png|IMAGE example 7]]
+
+<br>
+<p>The same pattern fill but in REFLECT mode.</p>
+
+<pre>
+line-width 3
+pen yellow
+image logo.gif 100x100 300x300 border reflect 0 0 500 144
+</pre>
+
+[[images/IMAGE-8.png|IMAGE example 8]]
+
+<br>
+<p>If you provide four points, the image will be scaled to
+fit those positions. This can be use to create perspective
+images or other simple distortions:</p>
+
+image logo.gif 50x100 400x00 400x400 50x200
+
+image logo.gif 10x10 350x200 250x300 50x300
+
+[[images/IMAGE-9.png|IMAGE example 9]]
+
+<br>

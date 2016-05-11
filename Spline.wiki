@@ -1,0 +1,60 @@
+== SPLINE== 
+
+The spline command lets you draw a curve through any number of points. The smoothness of the curve will be determined by the segment factor that you specify.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | segmentation
+| bgcolor="white" | [integer!]
+| bgcolor="white" | Optional. Number of segments between each point; default is 1.
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | closed
+| bgcolor="white" | [word!]
+| bgcolor="white" | Optional. 'closed will cause the path to be closed between the start and end points.
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | point1
+| bgcolor="white" | [pair!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | point2
+| bgcolor="white" | [pair!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | ...
+| bgcolor="white" | [pair!]
+| bgcolor="white" | 
+| bgcolor="white" | none
+|}
+<br>'''Notes and Examples'''
+
+spline 20x20 200x70 150x200 50x230 50x300 80x300 200x200
+
+[[images/SPLINE-1.png|SPLINE example 1]]
+
+<br>
+
+spline 3 20x20 200x70 150x200 50x230 50x300 80x300 200x200
+
+[[images/SPLINE-2.png|SPLINE example 2]]
+
+<br>
+
+spline 10 20x20 200x70 150x200 50x230 50x300 80x300 200x200
+
+[[images/SPLINE-3.png|SPLINE example 3]]
+
+<br>
+
+spline 10 closed 20x20 200x70 150x200 50x230 50x300 80x300 200x200
+
+[[images/SPLINE-4.png|SPLINE example 4]]
+
+<br>

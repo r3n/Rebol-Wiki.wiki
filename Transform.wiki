@@ -1,0 +1,40 @@
+== TRANSFORM== 
+
+You can apply a transformation such as translation, scaling, and rotation to any DRAW result.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | angle
+| bgcolor="white" | [decimal!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | center
+| bgcolor="white" | [pair!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | scale-x
+| bgcolor="white" | [decimal!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | scale-y
+| bgcolor="white" | [decimal!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | translation
+| bgcolor="white" | [pair!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|}
+<br>'''Notes and Examples'''
+<p>See also:</p>
+<ul>
+<li>http://www.w3.org/TR/SVG/coords.html#TransformAttribute</li>
+</ul>

@@ -1,0 +1,82 @@
+== LINE-WIDTH== 
+
+Sets the line width.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | width
+| bgcolor="white" | [number!]
+| bgcolor="white" | Zero, or negative values, produce a line-width of 1
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | fixed-width
+| bgcolor="white" | [word!]
+| bgcolor="white" | If '''fixed''' is specified. Line width is not changed during scaling
+| bgcolor="white" | '''fixed'''
+|}
+<br>'''Notes and Examples'''
+
+Default dynamic line width example:
+
+<pre>
+line-width 3
+pen yellow
+
+reset-matrix
+scale 1.5 1.5
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix		
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix
+scale .5 .5
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix
+scale .2 .2
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+</pre>
+
+[[images/LINE-WIDTH-1.png|LINE-WIDTH example 1]]
+
+<br>
+
+Fixed line width example:
+
+
+<pre>
+line-width 3 fixed
+pen yellow
+
+reset-matrix
+scale 1.5 1.5
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix		
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix
+scale .5 .5
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+
+reset-matrix
+scale .2 .2
+translate 100x100
+polygon 50x5 62x40 95x40 68x60 80x95 50x74 20x95 32x60 5x40 38x40
+</pre>
+
+[[images/LINE-WIDTH-2.png|LINE-WIDTH example 2]]
+
+<br>

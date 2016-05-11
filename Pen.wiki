@@ -1,0 +1,42 @@
+== PEN== 
+
+Sets the color or image for outline rendering.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | stroke-color
+| bgcolor="white" | [tuple!]
+| bgcolor="white" | Primary line color
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | dash-color
+| bgcolor="white" | [tuple!]
+| bgcolor="white" | Used for patterned lines
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | image
+| bgcolor="white" | [image!]
+| bgcolor="white" | 
+| bgcolor="white" | 
+|}
+<br>'''Notes and Examples'''
+<p>The colors can include an alpha channel value for transparency.</p>
+<p>Setting '''pen''' to '''off''' will disable the pen color to fully transparent.</p>
+
+line-width 3
+pen yellow
+box 20x20 200x200
+pen off
+fill-pen blue
+box 50x50 250x250
+pen logo.gif
+fill-pen off
+box 100x100 300x300
+
+[[images/PEN-1.png|PEN example 1]]
+
+<br>

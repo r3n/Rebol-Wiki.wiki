@@ -1,0 +1,168 @@
+== CURVE== 
+
+<TABLE WIDTH=100%><TR>
+<TD ALIGN=RIGHT WIDTH=75%>Next Page: '''[[Ellipse]]'''</TD><TD ALIGN=CENTER>Return To '''[[Draw]] Contents'''</TD>
+</TR></TABLE>
+
+Draws a smooth Bezier curve to fit the points provided.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | point1
+| bgcolor="white" | [pair!]
+| bgcolor="white" | End point A
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | point2
+| bgcolor="white" | [pair!]
+| bgcolor="white" | Control point A
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | point3
+| bgcolor="white" | [pair!]
+| bgcolor="white" | End point B, or control point B
+| bgcolor="white" | 
+|- 
+| bgcolor="white" | point4
+| bgcolor="white" | [pair!]
+| bgcolor="white" | End point B
+| bgcolor="white" | 
+|}
+<p>Either three or more points should be specified.
+Three points determines a cubic Bezier curve with two endpoints
+and one control point. Four points provides two control
+points. Additional points are needed for complicated curves like circular and elliptical arcs.</p>
+
+<TABLE style="color:green; background-color:#fffffcc;" cellpadding="20" cellspacing="0" border="1" width=100%><TR>
+<TD WIDTH=60%>
+
+<pre>
+curve 20x150 60x250 200x50
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/CURVE-1b.png|No Description]]<BR>
+Curve With One Control Point</TD></TR><TR>
+<TD WIDTH=60%>
+
+<pre>
+curve 20x20 80x300 140x20 200x300
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/CURVE-2b.png|No Description]]<BR>
+Curve With Two Control Points</TD></TR><TR>
+
+<TD WIDTH=60%>
+
+<pre>
+pen yellow
+line-pattern red 5 5
+line-width 4
+curve 20x150 60x250 200x50
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/CURVE-3b.png|No Description]]<BR>
+Thick Curve With Patterned Line</TD></TR><TR>
+
+<TD WIDTH=60%>
+
+<pre>
+pen yellow
+line-pattern red 5 5
+line-width 4
+fill-pen blue
+curve 20x20 80x300 140x20 200x300
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/CURVE-4b.png|No Description]]<BR>
+With Fill Pen</TD></TR><TR>
+<TABLE>
+
+----
+<TABLE WIDTH=100%><TR>
+<TD ALIGN=RIGHT WIDTH=75%>Next Page: '''[[Ellipse]]'''</TD><TD ALIGN=CENTER>Return To '''[[Draw]] Contents'''</TD>
+</TR></TABLE>
+
+
+----
+<TABLE WIDTH=100%><TR><TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+Pages
+<font size=1>
+*[[Draw]]
+*[[Anti-Alias]]
+*[[Arc]]
+*[[Arrow]]
+*[[Box]]
+*[[Circle]]
+*[[Clip]]
+*[[Curve]]
+*[[Ellipse]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Fill-Pen]]
+*[[Fill-Rule]]
+*[[Gamma]]
+*[[Grad-Pen]]
+*[[Invert-Matrix]]
+*[[Image]]
+*[[Image-Filter]]
+*[[Line]]
+*[[Line-Cap]]
+
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Line-Join]]
+*[[Line-Pattern]]
+*[[Line-Width]]
+*[[Matrix]]
+*[[Pen]]
+*[[Polygon]]
+*[[Push]]
+*[[Reset-Matrix]]
+*[[Rotate]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Scale]]
+*[[Shape]]
+*[[Skew]]
+*[[Spline]]
+*[[Text]]
+*[[Transform]]
+*[[Translate]]
+*[[Triangle]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP width=30%>
+Chapters
+<font size=1>
+*[[R3 Introduction]]
+*[[Getting Started With R3]]
+*[[The Graphical User Interface]]
+*[[Script Writing With The Visual Interface Dialect|Script Writing With The VID Dialect]]
+*'''Script Writing With The Draw Dialect'''
+*[[The Graphic Object]]</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+<font size=1>
+*[[Table Of Contents]]
+</font></TD>
+</TR></TABLE>

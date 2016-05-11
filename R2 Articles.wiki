@@ -1,0 +1,192 @@
+Here is a list of useful Rebol articles.
+
+{| class="wikitable" width="100%"
+! Article
+! Category
+! Author
+! Description
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=x60w Reading CGI Data Safely]
+|CGI
+|Sunanda
+|An article about Rebol and CGI gateways
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=m298xx Rebol and Strings]
+|Strings
+|Sunanda
+|Article explaining various types of strings in Rebol and their working
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=vhz9xq Adjusting Fonts]
+|View
+|Brian Wisti
+|This article explains how to adjust fonts in VIEW
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=d25z A cookie Jar Library]
+|Examples
+|Gregg Irwin
+|An example of Rebol code to access the Cookie-Jar file
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=lf019t Rebol Programmer Levels]
+|Various
+|BTiffin
+|The ten levels to the top. 10 Steps for the Rebol programmer
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=kg55x The Rebol.org library]
+|Various
+|BTiffin
+|A deep overview of the Rebol.org archive
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=pfx654q Beginners Guide]
+|Language
+|Nick Antonaccio
+|An introductory guide to the Rebol language
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=j315vt Quine]
+|Examples
+|Sunanda
+|Quine is a program which outputs its own source
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=cv6t IRUA]
+|Various
+|BTiffin
+|The Rebol International User Association
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=j98t Programming TIPS]
+|Language
+|Sunanda
+|Some tips for the Rebol programmer
+|-
+|[http://www.rebol.org/cgi-bin/cgiwrap/rebol/art-display-article.r?article=jgp446wq Rebol Tutorial]
+|Guide
+|Nick Antonaccio
+|Another Rebol Programming tutorial
+|- 
+|[[wikibooks:Rebol_Programming/Language_Features/Series|About Rebol series]]
+|Series
+|Ladislav Mecir
+|An in-depth look at Rebol's series! datatype and the conceptual influence it has on the language
+|-
+|[[wikibooks:Rebol_Programming/Advanced/Interpreter|How is the source code interpreted]]
+|Language
+|Ladislav Mecir
+|Describing the MAKE, LOAD and DO phases of the Rebol interpreter
+|-
+|[http://www.fm.vslib.cz/~ladislav/rebol/argstake.html How many arguments can a Rebol function take]
+|Language
+|Ladislav Mecir
+|NARGS
+|-
+|[[Identity|About two Rebol expressions yelding one value]]
+|Language
+|Ladislav Mecir
+|Identity, Equivalence and Mutability in Rebol
+|-
+|[[Bindology|All about Rebol Binding]]
+|Language
+|Ladislav Mecir
+|BINDOLOGY 101
+|-
+|[http://www.compkarori.com/vanilla/display/Errors_As_Results Errors as results]
+|Language
+|Ladislav Mecir
+|Description how errors behave and what can be changed in the future
+|-
+|[http://www.compkarori.com/vanilla/display/Function-Attributes Function attributes article]
+|Language
+|Ladislav Mecir
+|Notes on [catch throw] and TFUNC
+|-
+|[[Parse versus RE|Parse versus regular expressions]]
+|Language
+|Ladislav Mecir
+|Parse versus regular expressions etc.
+|-
+|[http://en.wikibooks.org/wiki/Rebol_Programming/Language_Features/Parse Parse compendium]
+|Language
+|Various
+|A detailed Parse description
+|-
+|[http://www.rebol.net/article/0103.html More than Just Code - A Deep Lake]
+|Language
+|Carl Sassenrath
+|You can write your programs to be as clear as possible.
+|-
+|[http://www.rebol.net/blogs/0104.html Context-dependent vs. <br> Context-independent Computer Languages]
+|Language
+|Carl Sassenrath
+|Description to be written
+|-
+|[http://www.rebol.net/article/0188.html Rebol Functions are not Commands]
+|Language
+|Carl Sassenrath
+|The Do dialect of Rebol is a functional language not having commands.
+|-
+|[http://www.rebol.net/article/0020.html Associative Arrays in Rebol - Hash!]
+|Language
+|Carl Sassenrath
+|The advantages of the hash! datatype.
+|-
+|[http://www.codeconscious.com/rebol/articles/rebol-concepts.html Rebol Concepts]
+|Basic Guid
+|Codeconscious
+|Article explaining the Rebol Basic Concepts, datatypes, words, functions and some traps for beginners
+|-
+|[http://www.codeconscious.com/rebol/parse-tutorial.html Parse Tutorial]
+|Parse
+|Codeconscious
+|Extensive article describing the working of PARSE, an essential function for parsing input
+|-
+|[http://www.codeconscious.com/rebol/articles/x-internet-security.html Rebol Security Issues]
+|Security
+|Codeconscious
+|The X-Internet poses some security risks. Here you will find a small tutorial to avoid them.
+|-
+|[http://www.codeconscious.com/rebol/tips-and-techniques.html Rebol Tips and Techniques]
+|Various
+|Codeconscious
+|A collection of small articles on Rebol programming.
+|-
+|[http://www.codeconscious.com/rebol/rebol-net.html Rebol and the Net]
+|Net
+|Codeconscious
+|A collection of articles on Rebol net related operations
+|-
+|[http://www.codeconscious.com/rebol/rebol-and-notetab.html Rebol and Notetab]
+|Editors
+|Codeconscious
+|Rebol and NoteTab
+|-
+|[http://www.codeconscious.com/rebol/dialects.html Rebol Dialects]
+|Dialects
+|Codeconscious
+|Dialects are domain specific languages. Explore the prower of Rebol dialecting with this small article
+|-
+|[http://www.codeconscious.com/rebol/view-tips.html Rebol/View Tips]
+|View
+|Codeconscious
+|Rebol and its Video Interface Dialect
+|}
+
+'''Advanced topics'''
+
+{| class="wikitable"
+! Article
+! Category
+! Author
+! Description
+|- 
+|[http://www.rebol.com/docs/rebcode-info.html RebCode]
+| ReboCode
+| Carl Sasenrath
+| The Rebcode Virtual Machine Overview
+|-
+|[http://www.rebol.com/docs/services/ Rebol/Services]
+| Services
+|Carl Sasenrath
+|Rebol Services, similar to Web Services but only in few KB of Rebol code
+|-
+|[http://anton.wildit.net.au/rebol/doc/translated/AccessODBC/odbcsockserv_english.html ODBC Access in Core]
+| Database
+|Olivier Auverlot
+|Accessing ODBC Sources via the ODBC Socket server. Translation by Anton Rolls
+|}

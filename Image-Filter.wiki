@@ -1,0 +1,42 @@
+== IMAGE-FILTER== 
+
+Specifies type of algorithm used when an image is scaled.
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | filter-type
+| bgcolor="white" | [word!]
+| bgcolor="white" | Filter algorithm
+| bgcolor="white" | '''nearest''' - Uses 'nearest neighbour' algorithm to scale image
+'''bilinear''' - Uses bilinear filter' for scaling
+'''bicubic''' - Uses bicubic filter for scaling
+'''gaussian''' - Uses gaussian filter for scaling
+|- 
+| bgcolor="white" | filter-mode
+| bgcolor="white" | [word!]
+| bgcolor="white" | Optional. Filter mode used for slower but hi-quality output
+| bgcolor="white" | '''resample'''
+|- 
+| bgcolor="white" | blur-amount
+| bgcolor="white" | [decimal!]
+| bgcolor="white" | Optional. Used only in '''resample''' mode
+| bgcolor="white" | 
+|}
+
+'''Need a good stock bitmap for these examples.'''
+
+''Show examples for NEAREST NEIGHBOR here.''
+
+''Show examples for BILINEAR here.''
+
+''Show examples for BICUBIC here.''
+
+''Show examples for RESAMPLE here.''
+
+''Also there is no mention of up- or downscaling effects for each type, to for example allow the best performing algorithm for a specific job, e.g. thumbnail downscaling or full-screen upscaling.''
+
+--[[User:Henrikmk|Henrikmk]] 06:19, 26 August 2007 (EDT)

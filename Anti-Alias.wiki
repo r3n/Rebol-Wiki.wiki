@@ -1,0 +1,146 @@
+<TABLE WIDTH=100%><TR>
+<TD ALIGN=RIGHT WIDTH=75%>Next Page: '''[[Arc]]'''</TD><TD ALIGN=CENTER>Return To '''[[Draw]] Contents'''</TD>
+</TR></TABLE>
+
+Turns anti-aliasing on or off; it is on by default
+
+{| cellspacing="1" cellpadding="4" border="0" style="background: black; color: black"
+! bgcolor="silver" | Arg 
+! bgcolor="silver" | Type 
+! bgcolor="silver" | Description
+! bgcolor="silver" | Values
+|- 
+| bgcolor="white" | active
+| bgcolor="white" | [logic!]
+| bgcolor="white" | The new value for anti-aliasing behavior
+| bgcolor="white" | 
+|}
+
+'''Anti-Alias On'''
+<TABLE style="color:green; background-color:#fffffcc;" cellpadding="20" cellspacing="0" border="1" width=100%><TR>
+<TD WIDTH=60%>
+
+<pre>
+anti-alias on   line-width 10  circle 200x200 100
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/ANTI-ALIAS-2.png|200px 200px]]</TD>
+</TR></TABLE>
+
+
+'''Anti-Alias Off'''
+<TABLE style="color:green; background-color:#fffffcc;" cellpadding="20" cellspacing="0" border="1" width=100%><TR>
+<TD WIDTH=60%>
+
+<pre>
+anti-alias off  line-width 10  circle 200x200 100
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/ANTI-ALIAS-1.png|200px 200px]]</TD>
+</TR></TABLE>
+
+
+The ANTI-ALIAS command can be used multiple times in DRAW block to easily switch between rendering modes.
+<TABLE style="color:green; background-color:#fffffcc;" cellpadding="20" cellspacing="0" border="1" width=100%><TR>
+<TD WIDTH=60%>
+
+<pre>
+anti-alias off
+line-width 10
+circle 150x150 100
+anti-alias on
+line-width 10
+circle 250x250 100
+</pre>
+
+</TD>
+<TD align=center valign=MIDDLE>[[images/ANTI-ALIAS-3.png|200px 200px]]</TD>
+</TR></TABLE>
+
+
+
+
+----
+
+<TABLE WIDTH=100%><TR>
+<TD ALIGN=RIGHT WIDTH=75%>Next Page: '''[[Arc]]'''</TD><TD ALIGN=CENTER>Return To '''[[Draw]] Contents'''</TD>
+</TR></TABLE>
+
+
+----
+<TABLE WIDTH=100%><TR><TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+Pages
+<font size=1>
+*[[Draw]]
+*[[Anti-Alias]]
+*[[Arc]]
+*[[Arrow]]
+*[[Box]]
+*[[Circle]]
+*[[Clip]]
+*[[Curve]]
+*[[Ellipse]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Fill-Pen]]
+*[[Fill-Rule]]
+*[[Gamma]]
+*[[Grad-Pen]]
+*[[Invert-Matrix]]
+*[[Image]]
+*[[Image-Filter]]
+*[[Line]]
+*[[Line-Cap]]
+
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Line-Join]]
+*[[Line-Pattern]]
+*[[Line-Width]]
+*[[Matrix]]
+*[[Pen]]
+*[[Polygon]]
+*[[Push]]
+*[[Reset-Matrix]]
+*[[Rotate]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP WIDTH=14%>
+
+
+<font size=1>
+*[[Scale]]
+*[[Shape]]
+*[[Skew]]
+*[[Spline]]
+*[[Text]]
+*[[Transform]]
+*[[Translate]]
+*[[Triangle]]
+</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP width=25%>
+Chapters
+<font size=1>
+*[[R3 Introduction]]
+*[[Getting Started With R3]]
+*[[The Graphical User Interface]]
+*[[Script Writing With The Visual Interface Dialect|Script Writing With The VID Dialect]]
+*'''Script Writing With Draw'''
+*[[The Graphic Object]]</font></TD>
+
+<TD ALIGN=LEFT VALIGN=TOP >
+<font size=1>
+*[[Table Of Contents]]
+</font></TD>
+</TR></TABLE>
