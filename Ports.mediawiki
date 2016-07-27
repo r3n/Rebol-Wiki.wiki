@@ -401,7 +401,7 @@ if error? err: try [port: open spec] [
 
 A shorthand method is to use '''attempt''':
 
-```
+```rebol
 either port: attempt [open spec] [
     perform-io...
 ][
