@@ -1,10 +1,10 @@
 '''This section provides a variety of working port examples.'''
 
-See the [[Ports]] document for a detailed description of ports.
+See the {{Ports}} document for a detailed description of ports.
 
 == Small File Examples ==
 
-As described in [[Ports]], small files can be easily transferred using simple port actions.
+As described in {{Ports}}, small files can be easily transferred using simple port actions.
 
 ''So, what qualifies as a small file?''
 
