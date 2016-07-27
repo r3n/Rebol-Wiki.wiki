@@ -1,73 +1,73 @@
-'''This section provides a variety of working port examples.'''
+## This section provides a variety of working port examples.
 
-See the {{Ports}} document for a detailed description of ports.
+See the [Ports](Ports) document for a detailed description of ports.
 
-== Small File Examples ==
+# Small File Examples
 
-As described in {{Ports}}, small files can be easily transferred using simple port actions.
+As described in [Ports](Ports), small files can be easily transferred using simple port actions.
 
-''So, what qualifies as a small file?''
+*So, what qualifies as a small file?*
 
 Generally, we consider files less than 100KB to be small. But, it really depends on your application. Two factors become important:
 
-#'''The memory used.''' For example, to read a 10MB file will require 10MB of memory.
-#'''The time required.''' Larger files take more time. If you read a 10MB file, and you also have a GUI running, the GUI may pause for a second (or more) while the large file gets read.
+1. **The memory used.** For example, to read a 10MB file will require 10MB of memory.
+2. **The time required.** Larger files take more time. If you read a 10MB file, and you also have a GUI running, the GUI may pause for a second (or more) while the large file gets read.
 
 How do you solve these problems? You can use some of the large file techniques described below.
 
-=== Read a small file ===
+## Read a small file
 
 To read a small file, such as a photo, into memory:
 
-<pre>
+```rebol
 data: read %photo.jpg
-</pre>
+```
 
-Note that the JPEG data is not decoded. It remains as binary. (If you want to load it as an image datatype, you use the '''load''' function.)
+Note that the JPEG data is not decoded. It remains as binary. (If you want to load it as an image datatype, you use the **load** function.)
 
-=== Write a small file ===
+## Write a small file
 
 To write a small file, such as the one read above:
 
-<pre>
+```rebol
 write %photo1.jpg data
-</pre>
+```
 
-The data must be binary (as it would be from the above '''read''' example.)
+The data must be binary (as it would be from the above **read** example.)
 
-=== Copy a small file ===
+## Copy a small file
 
-Here is an example that copies a file using a '''read''' and '''write''':
+Here is an example that copies a file using a **read** and **write**:
 
-<pre>
+```rebol
 write %photo2.jpg read %photo1.jpg
-</pre>
+```
 
 Notes:
 
-#This works for jpg, because in R3, both read and write are binary transfers, not strings. Note that this example is problematic if you do it in R2, because it defaults to string mode.
+1. This works for jpg, because in R3, both read and write are binary transfers, not strings. Note that this example is problematic if you do it in R2, because it defaults to string mode.
 
-== Large File Examples ==
+# Large File Examples
 
-=== Read all of large file ===
+## Read all of large file
 
 For large files, such as movies, you will want to break a file read into chunks. Here's how:
 
-<pre>
+```rebol
 file: open %movie.mpg
 while [not empty? data: read/part file 32000] [
     ;process data
 ]
 close file
-</pre>
+```
 
-The /part refinement tells '''read''' to only read 32000 bytes at a time.
+The `/part` refinement tells **read** to only read 32000 bytes at a time.
 
-=== Copy a large file ===
+## Copy a large file
 
 Building on the above example, here's a function that shows how to copy a large file without using a lot of memory:
 
-<pre>
+```rebol
 copy-file: func [
     "Copy a large file"
     from-file to-file
@@ -81,77 +81,77 @@ copy-file: func [
     close file1
     close file2
 ]
-</pre>
+```
 
 Of course, in most applications, you would also want to check for possible errors.
 
-=== Read parts of a large file ===
+## Read parts of a large file
 
 If you want to only read specific parts of a large file, you can do that also.
 
 First, we define a table of chunk positions and sizes:
 
-<pre>
+```rebol
 parts: [
 ; position size
      10000 30000
     123000 40000
     254000 20000
 ]
-</pre>
+```
 
 Using that table:
 
-<pre>
+```rebol
 file: open/seek %movie.mpg
 foreach [pos size] parts [
     data: read/seek/part file pos size
     if not empty? data [print checksum data]
 ]
 close file
-</pre>
+```
 
-Here we use the /seek refinement for '''open''' as a hint to tell the operating system we will be doing non-sequential file access. That helps it optimize its buffers.
+Here we use the `/seek` refinement for **open** as a hint to tell the operating system we will be doing non-sequential file access. That helps it optimize its buffers.
 
-The /seek in '''read''' indicates what position the read should begin at.
+The `/seek` in **read** indicates what position the read should begin at.
 
-=== Writing parts of a large file ===
+## Writing parts of a large file
 
 You can use the same method as shown above for read. Of course, you would change the line:
 
-<pre>
+```rebol
 data: read/seek/part file pos size
-</pre>
+```
 
 to
 
-<pre>
+```rebol
 write/seek/part file data pos size
-</pre>
+```
 
-=== Appending to a large file ===
+## Appending to a large file
 
 For writing logs and journals, you will often want to append to the end of a large file. Here's how.
 
-<pre>
+```rebol
 file: open/seek %log.dat
 write/append file data
 close file
-</pre>
+```
 
 There is also a handy shortcut for this common action:
 
-<pre>
+```rebol
 write/append %log.dat data
-</pre>
+```
 
-== Other File Operations ==
+# Other File Operations
 
-=== Query file info ===
+## Query file info
 
-For files, the port '''query''' function returns an object that provides information about the file. It can be used a file name:
+For files, the port **query** function returns an object that provides information about the file. It can be used a file name:
 
-<pre>
+```rebol
 >> probe query %core.exe
 make object! [
     name: %core.exe
@@ -159,11 +159,11 @@ make object! [
     date: 24-Apr-2008/22:03:14.29
     type: 'file
 ]
-</pre>
+```
 
 or with an open file port:
 
-<pre>
+```rebol
 >> port: open %core.exe
 >> probe query port
 make object! [
@@ -173,29 +173,29 @@ make object! [
     type: 'file
 ]
 >> close port
-</pre>
+```
 
-=== Delete a file ===
-
-pending
-
-=== Rename a file ===
+## Delete a file
 
 pending
 
-== TCP Network Examples ==
+## Rename a file
 
-=== Read a web page ===
+pending
+
+# TCP Network Examples
+
+## Read a web page
 
 To read a web page, you would normally type:
 
-<pre>
+```rebol
 page: read http://www.rebol.net
-</pre>
+```
 
 Easy, but not very educational. So, take a look at the next example.
 
-=== Use TCP to read a page ===
+## Use TCP to read a page
 
 This example uses TCP to read a web page.
 
@@ -203,7 +203,7 @@ Note that this example reads the page at a low level, just for the purpose of sh
 
 The example shows how to use asynchronous TCP to perform the transfer.
 
-<pre>
+```rebol
 Rebol [Title: "Simple Async HTTP"]
 
 send-http-request: func [port] [
@@ -254,24 +254,24 @@ data: copy/part find/tail rp/data #{0d0a0d0a} tail rp/data
 
 write %rebol-net.html data
 browse %rebol-net.html
-</pre>
+```
 
 The web page will be read, then it will be written to a local file and opened in the web browser.
 
 Notes:
 
-#There is a 10 second timeout, specified in the '''wait''' block. You can modify that timeout if you find it necessary.
-#After the file is read, we copy just the body of it, not the HTTP header to the output file.
+1. There is a 10 second timeout, specified in the **wait** block. You can modify that timeout if you find it necessary.
+2. After the file is read, we copy just the body of it, not the HTTP header to the output file.
 
-=== TCP ping pong messages ===
+## TCP ping pong messages
 
 Here is an example of a server and a client that send a small message back and forth. Both the sides use asynchronous I/O.
 
-==== Pong Server ====
+### Pong Server
 
 Here is the TCP server. It accepts connections and waits for a ping packet. Then, it responds with a pong packet.
 
-<pre>
+```rebol
 print "Ping pong server"
 
 server: open tcp://:8080
@@ -305,15 +305,15 @@ server/awake: func [event /local port] [
 
 wait [server 30]
 close server
-</pre>
+```
 
-==== Ping Client ====
+### Ping Client
 
 Here is the client. It sends a ping to the server, then waits to get a pong reply back. When it does, it sends another ping. The ping-pong repeats several times, then stops.
 
 Here, it pings 50 times, but feel free to try larger numbers. One person verified he actually let it go to 100 million pings. Be sure to change the timeout if you use a large number!
 
-<pre>
+```rebol
 print "Ping pong client"
 
 ping-count: 0
@@ -342,11 +342,11 @@ client/awake: func [event] [
 wait [client 10] ; timeout after 10 seconds
 close client
 wait 2
-</pre>
+```
 
 To try the example, run the server first. Then run the client to see the ping-pongs fly!
 
-=== Transfer a large file ===
+## Transfer a large file
 
 Now we can combine the large file read example and the network example to create code to transfer a large file. It transfers a segment of the file at a time, so a file of any size can be transferred.
 
@@ -354,11 +354,11 @@ Both the server and the client are asynchronous and use an awake function to han
 
 We will also add a little command dialect to transfer the file name and the file size. This information will be passed before the transfer begins.
 
-==== Server ====
+### Server
 
 The server waits for the client to send a Rebol block that provides the file name and size. It then responds with either a 'go or a 'no to tell the client what to do.
 
-<pre>
+```rebol
 Rebol []
 
 dir: %temp/
@@ -424,19 +424,19 @@ server/awake: func [event /local port] [
 ]
 wait [server 10] ; Note: increase the timeout for large files
 close server
-</pre>
+```
 
-We've left in some of the debugging information so you can see what's going on. Note that the ''read'' event can occur even when the data is less than what we expect. That's ok, we just keep reading until the client closes the port. This is similar to HTTP 1.0.
+We've left in some of the debugging information so you can see what's going on. Note that the *read* event can occur even when the data is less than what we expect. That's ok, we just keep reading until the client closes the port. This is similar to HTTP 1.0.
 
-Notice that we keep all of our information in a port/locals object. In this way, we keep that data with the port and its use in the awake function. Be sure ''not to use global or function variables'' (e.g. in the transfer function) to store that information!
+Notice that we keep all of our information in a port/locals object. In this way, we keep that data with the port and its use in the awake function. Be sure ***not to use global or function variables*** (e.g. in the transfer function) to store that information!
 
 Also, if for some reason we fail to get the startup command from the client (a block that has the file name and size), then the transfer never starts.
 
-==== Client ====
+### Client
 
 The client gets the file name and file size, and sends it to the server. It then waits for a 'go to begin. If it gets a 'no, it closes the connection.
 
-<pre>
+```rebol
 Rebol []
 
 file-name: %data.dat
@@ -499,6 +499,6 @@ client/awake: func [event /local port result] [
 wait [client 10] ; timeout after 10 seconds
 if file [close file] ; to be sure
 close client
-</pre>
+```
 
 The client sends chunks of the file to the server without waiting for any kind of reply. After it has sent all of the data, it closes the port to indicate it has finished sending.
