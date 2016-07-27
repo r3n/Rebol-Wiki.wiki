@@ -307,28 +307,37 @@ More precisely, port actions are ''polymorphic datatype actions'' similar to tho
 
 The actions defined for ports are:
 
-<blockquote>
-;make: make a new port object
-;to: special (convert an object to a port)
-;open: initialize external operations
-;close: conclude external operations
-;write: transfer data to the port
-;read: transfer data from the port
-;query: get information about the port
-;update: update the port's state
-;create: create an external object of port type
-;delete: delete an external object of port type
-;rename: rename an external object of port type
-</blockquote>
+; make
+: make a new port object
+; to
+: special (convert an object to a port)
+; open
+: initialize external operations
+; close
+: conclude external operations
+; write
+: transfer data to the port
+; read
+: transfer data from the port
+; query
+: get information about the port
+; update
+: update the port's state
+; create
+: create an external object of port type
+; delete
+: delete an external object of port type
+; rename
+: rename an external object of port type
 
 Note that not all port actions can be used on all port schemes. For example, the '''rename''' action has no purpose when used on a ''sound'' port scheme.
 
 Ports also allow basic equality comparisons:
 
-<blockquote>
-;equal?: ports are the same object
-;not-equal?: ports are not the same object
-</blockquote>
+; equal?
+: ports are the same object
+; not-equal?
+: ports are not the same object
 
 For the exact usage of each action use Rebol's built-in help function. (In this way the action information is always accurate.)
 
