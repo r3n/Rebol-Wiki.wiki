@@ -1,6 +1,6 @@
 ## This section provides a variety of working port examples.
 
-See the [Ports](Ports) document for a detailed description of ports.
+See the [[Ports|Ports]] document for a detailed description of ports.
 
 # Small File Examples
 
@@ -33,11 +33,11 @@ To write a small file, such as the one read above:
 write %photo1.jpg data
 ```
 
-The data must be binary (as it would be from the above **read** example.)
+The data must be binary (as it would be from the above `read` example.)
 
 ## Copy a small file
 
-Here is an example that copies a file using a **read** and **write**:
+Here is an example that copies a file using a `read` and `write`:
 
 ```rebol
 write %photo2.jpg read %photo1.jpg
