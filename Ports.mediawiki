@@ -1,6 +1,5 @@
-{| align="right"
-| __TOC__
-|}
+__TOC__
+
 '''Ports are used to access external series such as files, networks, consoles, events, databases, and more.'''
 
 == Introduction ==
@@ -108,10 +107,10 @@ Many other types of schemes can exist, and they are often built on top of lower 
 
 Here is an example. In this line:
 
-<pre>
+```rebol
 port: open tcp://www.rebol.net
 data: read http://www.rebol.com
-</pre>
+```
 
 the first scheme is TCP; the second is HTTP. (Note that this is consistent with the definition of a URL.)
 
@@ -147,21 +146,21 @@ There are two basic methods to use a port: '''implicit''' and '''explicit'''.
 
 When you write code such as:
 
-<pre>
+```rebol
 write %index.html read http://www.rebol.net
-</pre>
+```
 
 you are using '''implicit''' ports. This is a shortcut notation to keep simple code simple. You are only using a single port action, such as '''read''' or '''write''' and all the other details are hidden behind those functions.
 
 However, if you write code such as:
 
-<pre>
+```rebol
 file: open %data.dat
 write file data1
 write file data2
 ...
 close file
-</pre>
+```
 
 then you are using '''explicit''' ports. Here you specify each action separately. You '''open''' the port, then '''read''' and '''write''' to the port, and then '''close''' the port. Each action must be specified.
 
@@ -171,7 +170,7 @@ Implicit ports are the fast and easy way to perform various I/O actions in Rebol
 
 A few examples are:
 
-<pre>
+```rebol
 data: read %todo.dat
 write %plans.r data
 query %docs.txt
@@ -179,26 +178,26 @@ page: read http://www.rebol.net
 result: write http://rebol.net/cgi/act.r data
 data: read ftp://www.rebol.net/projects.dat
 host: read dns://www.rebol.net
-</pre>
+```
 
 This type of usage depends on the type of port (the scheme). The example above uses the file, http, ftp, and dns schemes. Those schemes have been designed to support implicit actions.
 
 Notice that for local files, the file datatype is used to indicate usage of the file scheme. The line:
 
-<pre>
+```rebol
 data: read file://todo.dat
-</pre>
+```
 
 is equally valid. Think of the file datatype as an abbreviation for that. Both methods use the same file scheme to perform the I/O.
 
 Other schemes do not support implicit usage. For example:
 
-<pre>
+```
 >> data: read tcp://www.rebol.com
 ** Access error: Port is not open: tcp://www.rebol.com
 ** Where: read
 ** Near: read tcp://www.rebol.com
-</pre>
+```
 
 This error occurs because TCP does not support an implicit '''read''' action. That's because TCP is a lower level scheme that requires a higher level protocol in order to be useful.
 
@@ -207,13 +206,13 @@ This error occurs because TCP does not support an implicit '''read''' action. Th
 Explicit ports give you full control over each I/O action. 
 For example, let's say you want to read a large file in small 20000 byte chunks. You might use these steps:
 
-<pre>
+```rebol
 file: open %bigdata.dat
 while [not zero? data: read/part file 20000] [
     process data
 ]
 close file
-</pre>
+```
 
 This common method will be familiar to most programmers. The file is opened, reads are done, and the file is closed. Each action is done separately.
 
@@ -223,15 +222,13 @@ Explicit I/O is also used when you need strict control over each action. This is
 
 For example, let's say you need to read data from three different parts of a large file. In that case you would use read to seek to each part of the file to do the read:
 
-<pre>
+```rebol
 file: open %bigdata.dat
 da-head: read/part file 4000
 da-body: read/seek/part file 12000 10000
 da-tail: read/seek/part file 56000 4000
 close file
-</pre>
-
-
+```
 
 == Port Details ==
 
@@ -263,40 +260,40 @@ All ports are made from a ''spec'' -- a specification of the port's attributes. 
 
 All of these can be used as port specs:
 
-<pre>
+```rebol
 %file.txt  ; a file name
 tcp://www.rebol.com ; a URL
 [scheme: 'tcp host: "www.rebol.net"] ; a block
 'tcp  ; just the port's scheme name
 object ; an object that specifies the port
 port ; a existing port
-</pre>
+```
 
 There are a couple ways to make a port, depending on your required level of control.
 
 One method is to use the '''make''' action, as you would for any datatype. The general form is:
 
-<pre>
+```rebol
 port: make port! spec
-</pre>
+```
 
 Where '''port!''' is the port datatype itself, and spec is the specification as described above.
 
 Here are some examples:
 
-<pre>
+```rebol
 port1: make port! %file.txt
 port2: make port! tcp://www.rebol.net
 port3: make port! [scheme: 'tcp host: "www.rebol.net"]
-</pre>
+```
 
 These examples will create a port object and initialize its various fields.
 
 One of the most common methods to create a port is with the '''open''' function. Unlike '''make''' the '''open''' function does not require a port! datatype. It knows that it is being provided with a spec. For example:
 
-<pre>
+```rebol
 port: open tcp://www.rebol.net
-</pre>
+```
 
 will create a new port and also perform initializations associated with the '''open''' action.
 
@@ -335,7 +332,7 @@ Ports also allow basic equality comparisons:
 
 For the exact usage of each action use Rebol's built-in help function. (In this way the action information is always accurate.)
 
-<pre>
+```
 >> ? open
 USAGE:
         OPEN spec /new /read /write /seek /allow access
@@ -354,7 +351,7 @@ REFINEMENTS:
         /seek -- Optimize for random access
         /allow -- Specifies protection attributes
                 access (block!)
-</pre>
+```
 
 All of the port actions are provided with the port (or spec in the case of implicit port usage) as their first argument.
 
@@ -387,25 +384,25 @@ In general, port actions can generate errors in the same way as other Rebol func
 
 For example, if you want to handle an error during an '''open''' action, you can wrap the code with an error handling function such as '''try''':
 
-<pre>
+```rebol
 if error? err: try [port: open spec] [
     handle-error err
 ]
-</pre>
+```
 
 A shorthand method is to use '''attempt''':
 
-<pre>
+```
 either port: attempt [open spec] [
     perform-io...
 ][
     print ["Cannot open" spec]
 ]
-</pre>
+```
 
 So, you can wrap each separate port action in an error handler, or you can wrap all of your port actions together in a single error handler:
 
-<pre>
+```rebol
 err: try [
     file: open %bigdata.dat
     da-head: read/part file 4000
@@ -417,7 +414,7 @@ close file
 if error? err [
     print ["Port error:" form err]
 ]
-</pre>
+```
 
 For asynchronous port operation, error handling can be a bit more complicated. ''(And more work is needed here.)''
 
