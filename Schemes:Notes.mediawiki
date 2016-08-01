@@ -159,7 +159,7 @@ Where:
 : points back to the scheme object for this port. It is normally used by lower layers that may need to check scheme related values.
 ; actor
 : a function that is called for handling port actions. Normally, it is the same as that of the scheme, but it can be unique to a specific port. This function can be a native or mezzanine.
-: awake
+; awake
 : a callback function called when new events arrive for the port. This is normally the same as that of the scheme, but but it can be unique to a specific port.
 ; state
 : private state data. This is an object or a C-structure in the case of native port schemes. Scripts should not access the state! The format and definition of the state is allowed to change between versions.
