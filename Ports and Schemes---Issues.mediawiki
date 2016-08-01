@@ -1,0 +1,358 @@
+This article is for internal use only. Will likely be deleted when all issues are resolved.
+
+== Issue 1: HTTP Redirects ==
+
+'''How should the HTTP scheme handle redirects to a different host?'''
+
+R2 always reused the port for the redirects. However, since R3 allows for HTTP 1.1 keep-alive operation, this is not desirable. Consider the following example:
+
+```rebol
+port: open http://some.host.com/
+file1: write port [get %/file1.html]
+file2: write port [get %/file2.html]
+file3: write port [get %/file3.html]
+close port
+```
+
+What should happen if the server does a redirect to a different host for the file2.html request? Clearly, we do not want the port to be changed so that the request for file3.html goes to the wrong host. There are at least two ways to handle this:
+
+# The redirect is not handled automatically, instead an error is caused and the user has to handle it manually.
+# The port is left as is and open, and a new port is created for the redirection. When using the async mode the user can have control over this via the awake handler.
+
+===Reply: [[User:Carl|Carl]] 12:41, 18 June 2007 (EDT)===
+
+This usage method (open, write, write...) will be fairly rare when compared with the other two usage patterns. We must assume that users who do this understand the the implication of the method.  Therefore, it is best if we keep the behavior simple and avoid any "magic" at this level of usage (such as creating new ports or new connections).
+
+So, the example above would throw an error on the second write. In addition, just as the WRITE takes a block for its HTTP command, we should support an OPEN option that returns a block of the form:
+
+```rebol
+[ok header data]
+```
+
+Where the OK word can also be ERROR, and perhaps one or two other HTTP general classes.
+
+=== Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+So, currently the scheme only handles redirects automatically if they go to the same host. (Only host name is checked, not IP; it should probably do a lookup and check the IP instead. This will be fixed later.) Redirects to other hosts send an error event to the user awake function, which can then handle them; we will add automatic handling of these redirects in the read url case later on.
+
+== Issue 2: New events, custom events, and error events ==
+
+It is necessary to add some more general purpose events like READY and DONE etc. It would also be necessary to allow a CUSTOM event type to allow any other special purpose event.
+For ERROR events, the actual error should be accessed using QUERY on the port; but, is this implemented already?
+
+===Reply: [[User:Carl|Carl]] 12:46, 18 June 2007 (EDT)===
+
+So, these action items are required:
+
+#Add a few more general purpose events.
+#Add a CUSTOM event.
+#Trigger ERROR events
+#Provide error data with ERROR events
+
+It may be possible to supply the error data within the event datatype, such as in the event/code field. If not, we can use QUERY.
+
+=== Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+DONE, READY and CUSTOM have been added; see below for error events.
+
+== Issue 4: WAIT ==
+
+Either WAIT has bugs, or its behavior needs to be documented because it's not expected.
+
+```rebol
+wait [port timeout] ; does not return the port!
+...
+wait [port timeout] ; returns immediately if port has been awakened in the past!
+```
+
+===Reply: [[User:Carl|Carl]] 12:47, 18 June 2007 (EDT)===
+
+This is a bug to be fixed today.
+
+=== Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ====
+
+Bug has been fixed.
+
+== Issue 5: Define behavior of OPEN? ==
+
+The OPEN? actor is supposed to return true when the port is open. For most users, it is to determine if the port is still open so that a WRITE can be done or a READ can be checked. This creates an issue with schemes like HTTP, because there are states for the port where the connection is open but the port is not ready for a WRITE or READ operation because it is still handling a previous request. (It would be possible to queue requests, however not sure if this is desirable.) In such a case, should OPEN? return true (because the port is actually open), even if WRITE etc. would cause an error? (So far, returning true seems the best solution, but this is still open to discussion.)
+
+===Reply: [[User:Carl|Carl]] 13:00, 18 June 2007 (EDT)===
+
+The purpose of OPEN? is to avoid the need for applications to ''peek'' at the internal state of ports. We must fully satisfy that requirement, or we break the abstraction layer that provides strong isolation between implementation and usage.
+
+The intention of OPEN? is to support this usage pattern:
+
+```rebol
+either open? app-port [
+    do-command app-port command
+][
+    notify user "we are offline"
+    attempt-reconnect
+]
+```
+
+I have abstracted the example in a way to avoid the secondary issue regarding when the port can be written to. (More below)
+
+The above usage is that of determining the port's '''connection state''' because that is performed by the OPEN action. That state is evaluated from the context of the port's code (as compared to that of TCP itself, in which it is not possible to passively determine the connection state). Therefore, if the PORT scheme "thinks" the port is open, then OPEN? returns TRUE.
+
+With regard to the second issue about being ''ready'' for the next command: it deserves to be a separate and new issue to be added below.
+
+=== Reply: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+Currently prot-http.r uses:
+
+```rebol
+open?: func [
+    port [port!]
+] [
+    found? all [port/state open? port/state/connection]
+]
+```
+
+What do you think?
+
+== Issue 7: Errors ==
+
+See [[Ports: Error Handling]]. See also Issue 2.
+
+To be described on above page -[[User:Carl|Carl]] 13:02, 18 June 2007 (EDT)
+
+=== Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+See [[Ports: Error Handling]].
+
+== Issue 8: Code optimization: reduce the use of path! values in the code ==
+
+Schemes have a lot of port/state/something and port/locals/somethingelse in the code. This is inefficient, and we should probably provide examples on how to improve the code in these cases.
+
+===Reply: [[User:Carl|Carl]] 13:12, 18 June 2007 (EDT)===
+
+There is no easy answer right now. It is always a balancing act between methods. The trade-offs are in terms of memory usage (every path is a block series, so it is typically 4 to 5 times larger than a single variable reference) and performance (object field names use dynamic lookup for each reference).
+
+Of course, the alternative of rebinding and in most cases rebind with a deep copy can be even more expensive both in memory and speed. In some cases, the first part of the path can be put in a local variable, (but that is only worthwhile when the path is used more than twice in the same body.)
+
+There is potentially one other solution. But, I do not want to discuss it right now, because we have more immediate action items.
+
+=== Reply: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+Currently, I have a lot of temp vars in prot-http to reduce path usage. That does not seem very elegant though.
+
+== Issue 9: Timeouts ==
+
+Ports need a general way to handle timeouts. At the lower level, the native ports should be able to send a TIMEOUT (or ERROR) event if no data is received on the port (or no connection is made etc.) for a given amount of time. This should be settable whenever the port is put in read mode (ie READ PORT activates the timeout). The timer is reset each time some data arrives. This allows the higher levels like schemes to handle the timeout event as necessary (eg. try again, error out, try a different host, and so on).
+
+At the higher level, schemes may need a way to have their own timeouts. For example, the HTTP scheme may want to close a keep-alive connection after a certain amount of inactivity (no WRITEs from the user). The scheme needs to be able to reset the timeout whenever there is some activity. This is lower priority since it is not critical.
+
+Both cases could be solved using a general timer port that sends a time event after a given amount of time has passed (this could be used for a lot of other things too), as long as it is possible to reset the timer (eg. the awake for TCP would reset it at each READ event).
+
+===Reply: [[User:Carl|Carl]] 13:31, 18 June 2007 (EDT)===
+
+The lower-level ports implemented by the device model already include a timeout feature. It is not currently enabled, but it needs to be. This would satisfy the first requirement for actions like CONNECT or READ and their related timeouts. This method does not use a general timer port, because lower-level port devices would have a problem with making a higher level call to a port like that.
+
+At the higher levels, we have always planned to provide a TIMER scheme for such ports. It should be possible to make that available fairly soon, because the fundamental timing code and kernel-level wakeup mechanism is already implemented (for the Win32 system API).
+
+=== Reply: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+Waiting for timer:// etc. to implement timeouts in prot-http :)
+
+== Issue 10: Extending port values ==
+
+Should schemes be able to extend the port object to add new words? For example, the HTTP scheme could use port/response object (with port/response/line, port/response/headers and port/response/content) instead of using port/locals/response-line etc. In other cases, a word more descriptive than /locals would be useful (eg. TCP port needs a pointer to the HTTP port it is related to, and port/locals is a non-obvious name for it).
+
+===Reply: [[User:Carl|Carl]] 13:47, 18 June 2007 (EDT)===
+
+There is a short and a long answer.
+
+'''The short answer is ''yes''.''' It is possible to extend ports. This can be done as part of the MAKE during make-scheme, or later using APPEND (via an object-based reference to the port, the best method TBD.)
+
+'''The long answer is:''' extensions to ports should be part of the new, generic port model. One of the primary requirements of R3 was to redesign the port model because the R2 model was quite random. We just kept adding fields for any new device type that came along.
+
+In R3 we will avoid the R2 pitfall by defining the standard top level fields of ports. We already have most of them, and there may be a few more needed.
+
+However, another highly important issue is that of ''how port state is accessed''. As you know, in good code design, external direct access to object fields makes a lot of assumptions regarding state. Generally, it is not a good approach and violates the abstraction layer rules. But, it is also true that in many cases, the original port designer did not anticipate all of the necessary requirements of users, so there is no other way for users to get the information, except to use internal field values.
+
+'''To a large degree, the QUERY action is supposed to be supported method of access to a port's state.''' A QUERY should return the most useful information that would be required by a user. I say "most useful" because it is not practical, nor usually necessary, to provide every small detail as part of the QUERY. Also, a user is allowed to access fields like SPEC, which are intended to be public.
+
+So, finally, with regard to ''response'', it would be best for that to be returned as the result of a QUERY on the HTTP port. (More about QUERY below.)
+
+=== Reply: [[User:Gabriele|Gabriele]] 04:01, 19 June 2007 (EDT) ===
+
+I'll make a simple example, that is a very common case. (This applies to basically all schemes that have a TCP sub port for example.) In the OPEN actor for HTTP there is something like:
+
+```rebol
+tcp-port/locals: http-port
+```
+
+so that the TCP port has a reference to the "parent" HTTP port (necessary in the awake for the TCP port). It would be much better to be able to write:
+
+```rebol
+tcp-port/http-port: http-port
+```
+
+because it makes things more readable when you access port/http-port vs. port/locals. This is not really an extension needed by the TCP scheme, but rather a user extension to the TCP port. Maybe it could be done with something like:
+
+```rebol
+repend to object! tcp-port ['http-port http-port]
+```
+
+== Issue 11: Refinements for port actors ==
+
+Refinements for port actors (OPEN, READ etc.) are not yet well defined. This is still to be discussed.
+
+===Reply: [[User:Carl|Carl]] 13:57, 18 June 2007 (EDT)===
+
+Yes, the refinements of port actions is an important topic to be addressed.
+
+Similar to the port object itself, R2 added a large number of refinements to these actions. That adds overhead in each call to those port actions, even if the refinements are not specified (because the stack must still push those refinements, and the evaluator must still branch for refinement handling).
+
+In R3, the goal is to remove all non-useful refinements. This has yet to be done because it does present R2 compatibility issues at the function interface level. However, as stated in the guiding objectives, it is probably better to make the change, because there are enough other changes to ports that render the more complex R2 code invalid.
+
+In conclusion, it is a high priority to define the necessary refinements very soon, and move forward with the implementation.
+
+== Issue 12: QUERY actor ==
+
+QUERY is different from R2, and it should be documented. In the case of HTTP, should QUERY on a url do a (sync) HEAD request? Should it work in async mode? (Maybe you need to WRITE port [head] first then use QUERY port when you get the DONE event.)
+
+Q: For writing schemes, should the INFO value of a scheme always be an object, or can it be (and return) any value?
+
+===Reply: [[User:Carl|Carl]] 14:02, 18 June 2007 (EDT)===
+
+In R3, QUERY is defined as the access mechanism for exporting a port's state. For example, in the TCP scheme (a device), information such as the local and remote addresses and TCP/IP port numbers are returned by QUERY.
+
+In effect, '''the QUERY function is a translator of internal information to an external format'''. It is always immediate (there should not be any IO associated with the QUERY action). In many cases, the result of the QUERY will be determined by the preceding port ACTION. For example, a QUERY after a successful TCP OPEN will provide the local/remote info.
+
+Therefore, the above usage of QUERY for obtaining only the HTTP HEADER information from an HTTP server would not be valid. Such a request must be part of a READ or WRITE that deal with transport of content (and there are a few others).
+
+So, one possible solution to obtain HEADER information is:
+
+```rebol
+hdr: write port [head %file.r]
+```
+
+and that makes a lot of sense, because in many cases that request is followed by a:
+
+```rebol
+hdr: write port [get %file.r]
+```
+
+when the header shows that the file has been changed.
+
+In order to support this for the simple URL method, we could support:
+
+```rebol
+hdr: write http://www.rebol.net/file.r 'head
+```
+
+Variations on this idea are also possible, including potentially a refinement (but see above note on refinements).
+
+'''Regarding the datatype of the INFO field:''' it should be an object. This allows the INFO field to be expanded at any later date and remain compatible. To use an integer, string, would not allow that type of expansion.
+
+It might be thought that using an object is less efficient, but in R3 an object is internally just a block (as long as the object fields are not extended).
+
+=== Reply: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+Currently, prot-http's query is:
+
+```rebol
+query: func [
+    port [port!]
+    /local error state
+] [
+    if state: port/state [
+        either error? error: state/error [
+            state/error: none
+            error
+        ] [
+            state/info
+        ]
+    ]
+]
+```
+
+What do you think?
+
+== Issue 13: Support for writing large data ==
+
+The HTTP scheme, for example, allows sending data via WRITE port {...data...}. This is currently intended for small data. How do we handle the case of a big file upload? Should we provide a way for the user to "stream" the data? (Eg. provide a function that gets repeatedly called to provide chunks of data. Another option is to have a way to put the port in "send chunked request" mode, then use INSERT send data, with some way to signal the end of the data.)
+
+This is not critical so mainly something to discuss for the future.
+
+===Reply: [[User:Carl|Carl]] 14:25, 18 June 2007 (EDT)===
+
+This is where we really need to get into a discussion of the port usage model...
+
+Specifically, any user that implements a streaming application at the HTTP level (and not at some higher level) is an advanced user. Therefore, it is likely they will implement their own AWAKE at the HTTP scheme level (but not at the TCP level). The HTTP scheme must support that.
+
+In other words, just as a TCP protocol like HTTP deals with TCP data using AWAKE, the user's application deals with HTTP data using AWAKE.
+
+What this means for the implementation of a protocol like HTTP is that the designer must expect that the HTTP AWAKE (not the internal TCP AWAKE) may be overwritten by a user's own AWAKE.
+
+It is not required that we support streaming using the other two port access methods (#1 or #2) in [[Ports: Usage Models]].
+
+=== Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
+
+So, basically my plan for HTTP is to allow something like write port [post chunked] that initiates the request but sends data in chunked mode; then user can write port {data} in the awake after receiving WROTE event; write port none or maybe read port will end the request.
+
+For streaming the result, I plan to change the code so that user can use TAKE on port directly upon receiving READ events.
+
+== Issue 14: Proxies ==
+
+There is no proxy handling yet.
+
+===Reply: [[User:Carl|Carl]] 14:30, 18 June 2007 (EDT)===
+
+That is correct. First step is to be sure the TCP device and our schemes are working completely and reliably. Then we must add proxy support. There are a few types required, and they will impact our code at various levels (but at least we will begin with a stable implementation, so less complex debugging).
+
+== Issue 15: Required and undefined actors ==
+
+Is there minimum a set of actors that must be supported by a scheme?
+
+Is it possible for any action! to dispatch to an actor, and what happens if an actor is not defined in a scheme for a particular action?
+
+===Reply: [[User:Carl|Carl]] 14:46, 18 June 2007 (EDT)===
+
+It depends on what level you are considering. There is no minimum actor set required for a MAKE. But, to do anything useful with an action, an actor function is required.
+
+When an actor is not defined, an error will be thrown.
+
+The actions for a port are roughly defined into these classes:
+
+#Meta actions: MAKE, TO, PATH, PATH-SET - these are always handled by the port datatype, never by the port actors.
+#Generic equality actions: EQUAL?, NOT-EQUAL?, STRICT-EQUAL?, STRICT-NOT_EQUAL?, SAME?, and ZERO? - these are also handled by the port datatype, not by actors.
+#Port-specific actions: OPEN, CLOSE, READ, WRITE, CREATE, DELETE, RENAME, OPEN?, QUERY, and UPDATE. - these are special actions that auto-make the port when necessary (e.g. a URL is not a PORT, but you can READ a URL.)
+#Series actions: all other action! functions (INSERT, REMOVE, COPY, etc.)
+
+Note that the handling of that last class is not currently tested.
+
+Also note that the series-indexing method for ports found in R2 has been substantially redefined in R3. The index is part of the port itself, not the reference. See the ports document.
+
+==Issue 16: Handling Busy Conditions==
+
+When using the asynchronous mode of access, there are times when a port is busy performing an action and another action is requested. This a special condition that requires specification. -[[User:Carl|Carl]] 15:11, 18 June 2007 (EDT)
+
+===Reply: [[User:Carl|Carl]] 15:11, 18 June 2007 (EDT)===
+
+It is a common pattern, and these methods are typical:
+
+#Allow user to check for the busy condition.
+#Queue the request and process it when ready.
+#User-defined AWAKE function
+
+The first method allows some type of query on the port to determine if the port is ready for the next action. This is simple, but it creates the problem that the application uses a busy loop pattern - not usually a good design method, but for simple apps, it is simple.
+
+The second method queues the request to process it when necessary. This is a good usage pattern, because it makes the user code even simple. However, it adds many new requirements because it is essentially a messaging model. To support this, we would need to define how a pending request gets queued, how the user gets notified (e.g. via callback), how user can abort the request, what happens for errors, etc. If these requirements are not fully supported, then this model usually will not satisfy the requirements for serious applications.
+
+The third method moves the responsibility to the user. The user must write their own AWAKE function to do what they need (which is most likely their own custom queuing mechanism).
+
+Currently it is ok to support #1 and #3. But, eventually, we need to support them all.
+
+We need to determine which action should be used to check for the busy condition. (Should QUERY return that info in the object?) --[[User:Gabriele|Gabriele]] 02:46, 19 June 2007 (EDT)
+
+==Issue 17: Awake as an Object?==
+
+At the DevCon it was suggested that we allow AWAKE as an object and dispatch the events to object functions. We should discuss this to determine the advantages and if it would be use. -[[User:Carl|Carl]] 15:26, 18 June 2007 (EDT)
+
+=== Reply: [[User:Gabriele|Gabriele]] 02:46, 19 June 2007 (EDT) ===
+
+The advantage of an object with many small functions is granularity. You can easily change a small part when using an existing object as a base. This is less useful with schemes (wrt face feels in VID), however, as an example consider the incremental upload over HTTP as has been discussed above; basically, the user needs to provide an awake function that does the upload. If we allowed awakes to be objects, we could provide a default awake object for streaming from a file (for eg.) and the user should only have to redefine awake/on-done or something like that, because the user is only interested in the done event.

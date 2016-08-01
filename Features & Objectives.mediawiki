@@ -1,0 +1,33 @@
+==Rebol 3.0 Features &  Objectives:==
+
+; Lightweight
+: Under 1 MB, but with more power than ever before.
+
+; Programming-in-the-large
+: Modules (namespaces and scoping control), multi-tasking, more-efficient GC, and more debugging      "hooks and tools" for more powerful apps that are easier to build. 
+
+; Hybrid Open Model, Open Interfaces
+: A greater degree of open interfaces, both internal (built-in) and external (plug-ins), a new model for external ports (e.g. MySQL port interface to name just one), media loaders/savers (e.g. JPEG saver), and generalized plugin modules (e.g. OpenGL).
+
+; Rebol-in-the-Browser
+: An open interface to work across all browsers on all operating systems.
+
+; Rebol/Services Built-In
+: All variations of Rebol will be able to securely connect to other Rebol nodes and services and efficiently exchange information, truly lightweight, both in construction and execution. [[Rebol Services Tutorial]]
+
+; Optimized Graphics
+: Better, faster, and more efficient design, a standard GUI framework that is both more functional and easier-to-use.
+
+; Greater Locality Support
+: Locality and unicode enhancements, major languages other than English 
+
+; New Resident Storage Method
+: A new & better built-in method for data
+
+==Rebol 3 History, Motivation & Focus==
+
+*'''[http://www.rebol.com/rebol3/motivation.html R3 History, Motivation & Focus]'''
+
+----
+{{Template:R3_Introduction_TOC}}
+[[Category:R3_Introduction]]
