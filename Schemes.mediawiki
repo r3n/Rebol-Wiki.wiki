@@ -8,9 +8,9 @@
 
 The name ''scheme'' comes from the standard description of a URI (URL). In this URL:
 
-<pre>
+```rebol
 http://www.rebol.net/index.html
-</pre>
+```
 
 HTTP is the scheme name, www.rebol.net is the host, and index.html is the file path. Rebol uses that same naming convention.
 
@@ -20,10 +20,7 @@ A variety of schemes are built-into Rebol 3 and can be used immediately on boot.
 
 Here is a partial list of built-in schemes:
 
-<blockquote>
-{| border=1 cellspacing=0 cellpadding=4
-!style="background-color:silver"|Scheme
-!style="background-color:silver"|Description
+{|
 |-
 | '''system''' || System port (primary event dispatcher)
 |-
@@ -55,27 +52,26 @@ Here is a partial list of built-in schemes:
 |-
 | '''mutex''' || Mutual exclusion locks
 |}
-</blockquote>
 
 More (such as FTP, SMTP, POP) will be included as time and user-base contributions permit.
 
 To obtain a list of the current schemes, you can write:
 
-<pre>
+```rebol
 probe words-of system/schemes
-</pre>
+```
 
 or:
 
-<pre>
+```rebol
 foreach val get system/schemes [print [val/name val/title]]
-</pre>
+```
 
 == Scheme object structure ==
 
 The scheme object is defined in system/standard as:
 
-<pre>
+```rebol
 scheme: context [
     name:       ; word of http, ftp, sound, etc.
     title:      ; user-friendly title for the scheme
@@ -85,23 +81,27 @@ scheme: context [
     awake:      ; standard awake handler for this scheme's ports
         none
 ]
-</pre>
+```
 
 Where:
 
-<blockquote>
-; name : is the type of scheme. This is the word used in the first part of the URL, such as TCP, HTTP, FTP, etc.. It must be a valid Rebol word (e.g. cannot begin with a number).
-; title : is the title of the scheme for user identification and documentation purposes.
-; spec : an object used to specify additional features of the scheme.
-; info : an prototype object that is instantiated for a query on the scheme.
-; actor : the handler function that processes standard actions a port of this scheme type. For example, open, close, read, write, etc.
-; awake : a callback function that is invoked when new events arrive for a port of this scheme type.
-</blockquote>
+; name
+: Is the type of scheme. This is the word used in the first part of the URL, such as TCP, HTTP, FTP, etc.. It must be a valid Rebol word (e.g. cannot begin with a number).
+; title
+: Is the title of the scheme for user identification and documentation purposes.
+; spec
+: An object used to specify additional features of the scheme.
+; info
+: A prototype object that is instantiated for a query on the scheme.
+; actor
+: The handler function that processes standard actions a port of this scheme type. For example, open, close, read, write, etc.
+; awake
+: A callback function that is invoked when new events arrive for a port of this scheme type.
 
 == Adding a new scheme ==
 
-The <tt>make-scheme</tt> function creates a new scheme from a block object specification.
+The `make-scheme` function creates a new scheme from a block object specification.
 
 (show example)
 
-[[Notes|Draft Notes]]
+[[Schemes:Notes|Draft Notes]]
