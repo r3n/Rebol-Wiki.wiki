@@ -279,6 +279,7 @@ The creation process is something like this. Given this line:
 
 ```rebol
 p: open http://www.rebol.com
+```
 
 This is what happens:
 
@@ -299,12 +300,14 @@ make-port does the following
 
 You can also specify a scheme block directly. e.g.:
 
-    p: open [
-        scheme: 'http 
-        host: "www.rebol.com" 
-        path: none 
-        ref: http://www.rebol.com
-    ]
+```rebol
+p: open [
+    scheme: 'http 
+    host: "www.rebol.com" 
+    path: none 
+    ref: http://www.rebol.com
+]
+```
 
 == Geting started ==
 
