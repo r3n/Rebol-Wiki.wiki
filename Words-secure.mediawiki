@@ -87,7 +87,7 @@ Will prompt the user if an attempt is made to read the <code>%source</code> dire
 
 If no security access level is specified for either network or file access, it defaults to <code>ASK</code>. The current settings will not be modified if an error occurs parsing the security block argument.
 
-The `SECURE` function returns the prior security settings before the new settings were made. This is a block with the global network and file settings followed by file or directory settings. The word `QUERY` can also be used to obtain the current security settings without modifying them:
+The <code>SECURE</code> function returns the prior security settings before the new settings were made. This is a block with the global network and file settings followed by file or directory settings. The word <code>QUERY</code> can also be used to obtain the current security settings without modifying them:
 
 ```rebol
 probe secure query
