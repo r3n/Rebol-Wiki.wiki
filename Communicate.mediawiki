@@ -8,6 +8,8 @@ Communication Methods
 : [[StackOverflow|https://stackoverflow.com/questions/tagged/rebol3]]
 ; Chat
 : [[StackOverflow Chat|https://chat.stackoverflow.com/rooms/291/rebol-and-red]]
+; Misc
+: [[Miscellaneous Links|http://rebol.info]]
 
 ----
 [[Category/Community]]
