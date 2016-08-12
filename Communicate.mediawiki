@@ -1,8 +1,13 @@
-==R3 Communication==
+== R3 Communication ==
 
 Communication Methods
 
+; Issues
+: [[GitHub Issues|https://github.com/rebol/rebol-issues/issues]]
+; Q/A
+: [[StackOverflow|https://stackoverflow.com/questions/tagged/rebol3]]
+; Chat
+: [[StackOverflow Chat|https://chat.stackoverflow.com/rooms/291/rebol-and-red]]
 
 ----
-{{Template:Community_TOC}}
-[[Category:Community]]
+[[Category/Community]]
