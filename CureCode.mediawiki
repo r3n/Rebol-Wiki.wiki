@@ -89,26 +89,25 @@ Returns a list of tickets ID matching the selected filter. Optional parameters c
 ==== Required parameters ====
 
 * <tt>type=list</tt>
-* <tt>filter='''&lt;preset>'''</tt>
-
+* <tt>filter='''&lt;preset>'''</tt><br>
 <tt>&lt;preset></tt> is an integer index value for one of the preset filters:
 
-; 2
-: Most Recent Reports
-; 3
-: Unreviewed Submissions
-; 4
-: Active Priorities
-; 5
-: Tested
-; 6
-: Recent Changes
-; 7
-: Worst Severit
-; 8
-: By Submitter
-; 9
-: Completed
+:; 2
+:: Most Recent Reports
+:; 3
+:: Unreviewed Submissions
+:; 4
+:: Active Priorities
+:; 5
+:: Tested
+:; 6
+:: Recent Changes
+:; 7
+:: Worst Severity
+:; 8
+:: By Submitter
+:; 9
+:: Completed
 
 ```
 >> load http://curecode.org/rebol3/api.rsp?type=list&filter=2
