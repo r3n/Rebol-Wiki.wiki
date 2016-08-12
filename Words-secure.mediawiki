@@ -1,6 +1,8 @@
+= Secure =
+
 __TOC__
 
-= Description =
+== Description ==
 
 This function controls file and network access. It uses a dialect to specify security ''&apos;sandboxes&apos;'' that allow or deny access. You can set different security levels and multiple sandboxes for networking, files, and specific files and directories.
 
@@ -111,28 +113,28 @@ secure quit
 
 You can also use the <code>--secure</code> argument to specify any other default security level on Rebol startup.
 
-= Categories =
+== Categories ==
 
 {|
-| [[Categories control|control]] 
+| [[Categories/control|control]] 
 | Evaluation, looping, conditionals, and more. 
 |- 
-| [[Categories file|file]] 
+| [[Categories/file|file]] 
 | File related operations. 
 |- 
-| [[Categories port|port]] 
+| [[Categories/port|port]] 
 | Ports related. 
 |}
 
-= See also =
+== See also ==
 
 {|
-| [[Words open|open]] 
+| [[Words/open|open]] 
 | Opens a port. Makes a new port, if necessary. 
 |- 
-| [[Words read|read]] 
+| [[Words/read|read]] 
 | Reads from a port (also specified as file or URL). 
 |- 
-| [[Words write|write]] 
+| [[Words/write|write]] 
 | Writes to a port (also specified as file or URL). 
 |}
