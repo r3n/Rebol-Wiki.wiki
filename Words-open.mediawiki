@@ -1,0 +1,108 @@
+= OPEN =
+
+Opens a new port connection.
+'''OPEN''' is a native value.
+
+__TOC__
+
+== Arguments ==
+
+; spec
+: (Type: file url port object block)
+
+== Refinements ==
+
+; /binary
+: Preserves contents exactly. 
+; /string
+: Translates all line terminators. 
+; /direct
+: Opens the port without buffering. 
+; /seek
+: Opens port in seek mode without buffering. 
+; /new
+: Creates a file. (Need not already exist.) 
+; /read
+: Read only. Disables write operations. 
+; /write
+: Write only.  Disables read operations. 
+; /no-wait
+: Returns immediately without waiting if no data. 
+; /lines
+: Handles data as lines. 
+; /with
+: Specifies alternate line termination. 
+:; end-of-line
+:: (Type: char string)
+; /allow
+: Specifies the protection attributes when created. 
+:; access
+:: (Type: block)
+; /mode
+: Block of above refinements. 
+:; args
+:: (Type: block)
+; /custom
+: Allows special refinements. 
+:; params
+:: (Type: block)
+; /skip
+: Skips a number of bytes.
+:; length
+:: (Type: number)
+
+== Description ==
+
+Opens a port for I/O operations. The value returned from '''OPEN''' can be used to examine or modify the data associated with the port. The argument must be a fully-specified port specification, an abbreviated port specification such as a file path or URL, or a block which is executed to modify a copy of the default port specification.
+
+```rebol
+autos: open/new %autos.txt
+insert autos "Ford"
+insert tail autos " Chevy"
+close autos
+print read %autos.txt
+```
+
+== Categories ==
+
+{|
+| [[Categories/port|port]]
+| Ports related.
+|-
+| [[Categories/file|file]]
+| File related operations.
+|}
+
+== See also ==
+
+{|
+| [[Words/close|close]]
+| Closes an open port connection.
+|-
+| [[Words/load|load]]
+| Loads a file, URL, or string. Binds words to global context.
+|-
+| [[Words/do|do]]
+| Evaluates a block, file, URL, function, word, or any other value.
+|-
+| [[Words/insert|insert]]
+| Inserts a value into a series and returns the series after the insert.
+|-
+| [[Words/remove|remove]]
+| Removes value(s) from a series and returns after the remove.
+|-
+| [[Words/read|read]]
+| Reads from a file, url, or port-spec (block or object).
+|-
+| [[Words/write|write]]
+| Writes to a file, url, or port-spec (block or object).
+|-
+| [[Words/query|query]]
+| Returns information about a file or URL.
+|-
+| [[Words/get-modes|get-modes]]
+| Returns mode settings for a port.
+|-
+| [[Words/set-modes|set-modes]]
+| Changes mode settings for a port.
+|}
