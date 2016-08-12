@@ -1,7 +1,7 @@
-= OPEN =
+= Open =
 
 Opens a new port connection.
-'''OPEN''' is a native value.
+'''Open''' is a native value.
 
 __TOC__
 
