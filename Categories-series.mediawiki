@@ -1,0 +1,213 @@
+= Series Functions = 
+
+{|
+| [[Words/alter|alter]]
+| If a value is not found in a series, append it; otherwise, remove it.
+|-
+| [[Words/append|append]]
+| Appends a value to the tail of a series and returns the series head.
+|-
+| [[Words/array|array]]
+| Makes and initializes a series of a given size.
+|-
+| [[Words/at|at]]
+| Returns the series at the specified index.
+|-
+| [[Words/back|back]]
+| Returns the series at its previous position.
+|-
+| [[Words/change|change]]
+| Changes a value in a series and returns the series after the change.
+|-
+| [[Words/clear|clear]]
+| Removes all values from the current index to the tail. Returns at tail.
+|-
+| [[Words/compose|compose]]
+| Evaluates a block of expressions, only evaluating parens, and returns a block.
+|-
+| [[Words/construct|construct]]
+| Creates an object, but without evaluating its specification.
+|-
+| [[Words/copy|copy]]
+| Returns a copy of a value.
+|-
+| [[Words/difference|difference]]
+| Return the difference of two data sets.
+|-
+| [[Words/eighth|eighth]]
+| Returns the eighth value of a series.
+|-
+| [[Words/empty?|empty?]]
+| Returns TRUE if a series is at its tail.
+|-
+| [[Words/exclude|exclude]]
+| Return the first set less the second set.
+|-
+| [[Words/extract|extract]]
+| Extracts a value from a series at regular intervals.
+|-
+| [[Words/fifth|fifth]]
+| Returns the fifth value of a series.
+|-
+| [[Words/find|find]]
+| Finds a value in a series and returns the series at the start of it.
+|-
+| [[Words/first|first]]
+| Returns the first value of a series.
+|-
+| [[Words/forall|forall]]
+| Evaluates a block for every value in a series.
+|-
+| [[Words/foreach|foreach]]
+| Evaluates a block for each value(s) in a series.
+|-
+| [[Words/form|form]]
+| Converts a value to a string.
+|-
+| [[Words/forskip|forskip]]
+| Evaluates a block for periodic values in a series.
+|-
+| [[Words/found?|found?]]
+| Returns TRUE if value is not NONE.
+|-
+| [[Words/fourth|fourth]]
+| Returns the fourth value of a series.
+|-
+| [[Words/free|free]]
+| Frees a REBOL resource. (Command version only)
+|-
+| [[Words/head|head]]
+| Returns the series at its head.
+|-
+| [[Words/head?|head?]]
+| Returns TRUE if a series is at its head.
+|-
+| [[Words/index?|index?]]
+| Returns the index number of the current position in the series.
+|-
+| [[Words/insert|insert]]
+| Inserts a value into a series and returns the series after the insert.
+|-
+| [[Words/intersect|intersect]]
+| Create a new value that is the intersection of the two arguments.
+|-
+| [[Words/join|join]]
+| Concatenates values.
+|-
+| [[Words/last|last]]
+| Returns the last value of a series.
+|-
+| [[Words/length?|length?]]
+| Returns the length of the series from the current position.
+|-
+| [[Words/load|load]]
+| Loads a file, URL, or string. Binds words to global context.
+|-
+| [[Words/max|max]]
+| Returns the greater of the two values.
+|-
+| [[Words/maximum-of|maximum-of]]
+| Finds the largest value in a series
+|-
+| [[Words/min|min]]
+| Returns the lesser of the two values.
+|-
+| [[Words/minimum-of|minimum-of]]
+| Finds the smallest value in a series
+|-
+| [[Words/mold|mold]]
+| Converts a value to a REBOL-readable string.
+|-
+| [[Words/new-line|new-line]]
+| Sets or clears the new-line marker within a block.
+|-
+| [[Words/new-line?|new-line?]]
+| Returns the state of the new-line marker within a block.
+|-
+| [[Words/next|next]]
+| Returns the series at its next position.
+|-
+| [[Words/ninth|ninth]]
+| Returns the ninth value of a series.
+|-
+| [[Words/offset?|offset?]]
+| Returns the offset between two series positions.
+|-
+| [[Words/parse|parse]]
+| Parses a series according to rules.
+|-
+| [[Words/pick|pick]]
+| Returns the value at the specified position in a series.
+|-
+| [[Words/poke|poke]]
+| Returns value after changing its data at the given index. (See manual)
+|-
+| [[Words/prin|prin]]
+| Outputs a value with no line break.
+|-
+| [[Words/print|print]]
+| Outputs a value followed by a line break.
+|-
+| [[Words/random|random]]
+| Returns a random value of the same datatype.
+|-
+| [[Words/reduce|reduce]]
+| Evaluates an expression or block expressions and returns the result.
+|-
+| [[Words/rejoin|rejoin]]
+| Reduces and joins a block of values.
+|-
+| [[Words/remove|remove]]
+| Removes value(s) from a series and returns after the remove.
+|-
+| [[Words/remove-each|remove-each]]
+| Removes a value from a series for each block that returns TRUE.
+|-
+| [[Words/repend|repend]]
+| Appends a reduced value to a series and returns the series head.
+|-
+| [[Words/replace|replace]]
+| Replaces the search value with the replace value within the target series.
+|-
+| [[Words/reverse|reverse]]
+| Reverses a series.
+|-
+| [[Words/second|second]]
+| Returns the second value of a series.
+|-
+| [[Words/select|select]]
+| Finds a value in the series and returns the value or series after it.
+|-
+| [[Words/seventh|seventh]]
+| Returns the seventh value of a series.
+|-
+| [[Words/sixth|sixth]]
+| Returns the sixth value of a series.
+|-
+| [[Words/sixth|sixth]]
+| Returns the sixth value of a series.
+|-
+| [[Words/skip|skip]]
+| Returns the series forward or backward from the current position.
+|-
+| [[Words/sort|sort]]
+| Sorts a series.
+|-
+| [[Words/tail|tail]]
+| Returns the series at the position after the last value.
+|-
+| [[Words/tail?|tail?]]
+| Returns TRUE if a series is at its tail.
+|-
+| [[Words/tenth|tenth]]
+| Returns the tenth value of a series.
+|-
+| [[Words/third|third]]
+| Returns the third value of a series.
+|-
+| [[Words/union|union]]
+| Creates a new set that is the union of the two arguments.
+|-
+| [[Words/unique|unique]]
+| Returns a set with duplicate values removed.
+|}
