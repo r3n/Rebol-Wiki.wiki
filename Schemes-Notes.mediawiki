@@ -1,3 +1,5 @@
+[[Schemes]] > Notes
+
 Ports access external series such as files, networks, consoles, events, databases, data encoders, and data decoders.
 
 In Rebol 3.0, the port system has be completely redesigned to make it simpler, faster, and easier to use. Substantial effort has been made to remove the majority of the complex internal mechanisms and replace it with a smart streamlined system.
