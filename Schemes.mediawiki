@@ -1,10 +1,10 @@
 '''A scheme specifies a type of port.''' Schemes are defined for files, networking, sound, and many other functions. Users can define their own schemes or modify the existing schemes.
 
-==Related Scheme Docs==
+= Related Scheme Docs =
 
 *[[Schemes/Notes|Schemes Notes]]
 
-==Origin of the Name "Scheme"==
+= Origin of the Name ''"Scheme"'' =
 
 The name ''scheme'' comes from the standard description of a URI (URL). In this URL:
 
@@ -14,7 +14,7 @@ http://www.rebol.net/index.html
 
 HTTP is the scheme name, www.rebol.net is the host, and index.html is the file path. Rebol uses that same naming convention.
 
-== Built-in schemes ==
+= Built-in schemes =
 
 A variety of schemes are built-into Rebol 3 and can be used immediately on boot.
 
@@ -67,7 +67,7 @@ or:
 foreach val get system/schemes [print [val/name val/title]]
 ```
 
-== Scheme object structure ==
+= Scheme object structure =
 
 The scheme object is defined in system/standard as:
 
@@ -98,9 +98,9 @@ Where:
 ; awake
 : A callback function that is invoked when new events arrive for a port of this scheme type.
 
-== Adding a new scheme ==
+= Adding a new scheme =
 
-The `make-scheme` function creates a new scheme from a block object specification.
+The '''make-scheme''' function creates a new scheme from a block object specification.
 
 (show example)
 
