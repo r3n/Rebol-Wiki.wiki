@@ -2,7 +2,7 @@
 
 ==Related Scheme Docs==
 
-*[[Schemes:Notes]]
+*[[Schemes/Notes|Schemes Notes]]
 
 ==Origin of the Name "Scheme"==
 
@@ -42,7 +42,7 @@ Here is a partial list of built-in schemes:
 |-
 | '''UDP''' || User datagram protocol
 |-
-| '''HTTP''' || [[Scheme: HTTP|Hypertext transfer protocol]]
+| '''HTTP''' || [[Schemes/HTTP|Hypertext transfer protocol]]
 |-
 | '''shell''' || External shell commands (call)
 |-
@@ -104,4 +104,4 @@ The `make-scheme` function creates a new scheme from a block object specificatio
 
 (show example)
 
-[[Schemes:Notes|Draft Notes]]
+[[Schemes/Notes|Draft Notes]]
