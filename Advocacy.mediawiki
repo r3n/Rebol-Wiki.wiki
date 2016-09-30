@@ -2,7 +2,7 @@
 
 It would be nice to have a matrix or priority ranking, so we can see what our targets are, and how important each is.
 
-See also: [[Marketing_Strategy_Websites]]
+See also: [[Marketing Strategy Websites]]
 
 ==What is the intended use?==
 
