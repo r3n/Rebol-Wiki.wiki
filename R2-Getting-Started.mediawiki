@@ -35,4 +35,4 @@ The main documentation source page is: [[R2 Documentation|Documentation]]
 
 [http://musiclessonz.com/rebol_tutorial.html Rebol Programming For The Absolute Beginner] By Nick Antonaccio.
 
-[[Rebol2:TenMinutesGuide|Ten minutes with Rebol 2]] A short introduction.
+[[R2 TenMinutesGuide|Ten minutes with Rebol 2]] A short introduction.
