@@ -1,12 +1,16 @@
+'''Note:''' The [https://github.com/rebol/rebol-issues/issues Rebol 3 Issues] database has moved, it is now under the [https://github.com/rebol/rebol Rebol] account on GitHub.
+
+------------
+
 For bug reports and enhancement requests.
 
-== Summary ==
+= Summary =
 
 For 3.0 bug reporting and enhancement requests we use '''CureCode''', written and hosted by [http://softinnov.org/ Softinnov].
 
 The web site interface can be found at http://curecode.org/rebol3/
 
-==Basics==
+= Basics =
 
 It's pretty obvious when you look at it.
 
@@ -16,19 +20,17 @@ It's pretty obvious when you look at it.
 
 You can also modify the state of tickets that you've submitted earlier.
 
-== Questions ==
+= Questions =
 
-* Q:
+== Does it have a Rebol interface? ==
 
-** Does it have a Rebol interface?
-** Although it runs in Rebol via the Cheyenne web server, there is currently no direct Rebol interface, but there are plans to add it later.
+Although it runs in Rebol via the Cheyenne web server, there is currently no direct Rebol interface, but there are plans to add it later.
 
-* Q:
+== Can it be enhanced? ==
 
-** Can it be enhanced?
-** Several enhancements have already been made, and you can submit your suggestions to Softinnov. In addition, the source code is available, so you can help with bugs and enhancements.
+Several enhancements have already been made, and you can submit your suggestions to Softinnov. In addition, the source code is available, so you can help with bugs and enhancements.
 
-== API documentation ==
+= API documentation =
 
 Main features:
 
@@ -39,7 +41,7 @@ Main features:
 
 The current API should be considered alpha.
 
-=== Query format ===
+== Query format ==
 
 CureCode API URLs must be in the following format:
 
@@ -49,7 +51,7 @@ http://curecode.org/rebol3/api.rsp?<parameter 1>&<parameter 2>&<parameter n>
 
 Parameters are separated using the ampersand character (&). You can specify as many parameters as you like, in any order. Parameters can be passed in URL or as POST data.
 
-=== Response format ===
+== Response format ==
 
 All responses are encapsulated using the following format :
 
@@ -57,12 +59,12 @@ All responses are encapsulated using the following format :
 [<status> <data>]
 ```
 
-; <tt>&lt;status></tt>
-: is a <tt>word!</tt> value informing about the completion of the request
-:; <tt>ok</tt>
-:: valid request, <tt>&lt;data></tt> can be a <tt>block!</tt> or <tt>integer!</tt> value.
-:; <tt>error</tt>
-:: invalid request, <tt>&lt;data></tt> will be a <tt>string!</tt> containing an error message.
+; '''&lt;status>'''
+: is a '''word!''' value informing about the completion of the request
+:; '''ok'''
+:: valid request, '''&lt;data>''' can be a '''block!''' or '''integer!''' value.
+:; '''error'''
+:: invalid request, '''&lt;data>''' will be a '''string!''' containing an error message.
 
 ```rebol
 [ok 492]
@@ -82,32 +84,34 @@ You can use LOAD to query the remote API and get Rebol data back. If you don't t
 == "[ok 492]"
 ```
 
-=== Get tickets list ===
+== Get tickets list ==
 
 Returns a list of tickets ID matching the selected filter. Optional parameters can be specified to control paging and/or retrieve additional informations.
 
-==== Required parameters ====
+=== Required parameters ===
 
 * <tt>type=list</tt>
 * <tt>filter='''&lt;preset>'''</tt><br>
-<tt>&lt;preset></tt> is an integer index value for one of the preset filters:
+** <tt>&lt;preset></tt> is an integer index value for one of the preset filters:
 
-:; 2
-:: Most Recent Reports
-:; 3
-:: Unreviewed Submissions
-:; 4
-:: Active Priorities
-:; 5
-:: Tested
-:; 6
-:: Recent Changes
-:; 7
-:: Worst Severity
-:; 8
-:: By Submitter
-:; 9
-:: Completed
+{|
+|-
+| 2 || Most Recent Reports
+|-
+| 3 || Unreviewed Submissions
+|-
+| 4 || Active Priorities
+|-
+| 5 || Tested
+|-
+| 6 || Recent Changes
+|-
+| 7 || Worst Severity
+|-
+| 8 || By Submitter
+|-
+| 9 || Completed
+|}
 
 ```
 >> load http://curecode.org/rebol3/api.rsp?type=list&filter=2
@@ -119,7 +123,7 @@ Returns a list of tickets ID matching the selected filter. Optional parameters c
     ...
 ```
 
-==== Optional parameters ====
+=== Optional parameters ===
 
 * <tt>mode='''&lt;kind>'''</tt><br>
 <tt>&lt;kind></tt> is a word switching between different modes of information:
@@ -166,11 +170,11 @@ Returns a list of tickets ID matching the selected filter. Optional parameters c
 
 '''''Note''''': ''A query like'' <tt>type=list&filter=1&range=1x1</tt> ''will give you the last submitted ticket. This can be use in a native client for notifying user when a new ticket is posted.''
 
-=== Get ticket data ===
+== Get ticket data ==
 
 Returns ticket detailed informations. Optional parameters can be specified to get comments and history.
 
-==== Required parameters ====
+=== Required parameters ===
 
 * <tt>type=ticket</tt>
 
@@ -204,7 +208,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 
 '''''Note''''': ''By default, <tt>comments</tt> and <tt>history</tt> are always none.''
 
-'''Optional parameters'''
+=== Optional parameters ===
 
 * <tt>show='''&lt;level>'''</tt><br>
 <tt>&lt;level></tt> is a ''word!'' value allowing to expand the ticket with additional informations. Allowed values are :
@@ -246,9 +250,9 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 ]]
 ```
 
-== Change Log ==
+= Change Log =
 
-=== CureCode 0.9.12 - 13/12/2010 ===
+== CureCode 0.9.12 - 13/12/2010 ==
 
 * FEAT: Added the ability to move tickets between projects.
 * FEAT: New search field: "User".
@@ -260,7 +264,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * FIX: Stats bar graphs were never displaying per-project stats.
 * FIX: Double escaping of HTML entities in description and comments removed.
 
-=== CureCode 0.9.11 - 20/02/2010 ===
+== CureCode 0.9.11 - 20/02/2010 ==
 
 * FEAT: Custom captcha system replaced by ReCaptcha.
 * FEAT: Auto-adjusting scale for bar charts in stats (more accurate and readable).
@@ -270,7 +274,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * FIX: When clicked, attached files will now show up in browser's window by default.
 * FIX: When attaching file in a new ticket, the returned attached filename was 'none'.
 
-=== CureCode 0.9.10 - 17/01/2009 ===
+== CureCode 0.9.10 - 17/01/2009 ==
 
 * FEAT: Ticket's attached files management added.
 
@@ -283,7 +287,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * LOOK: Added Henrik's 33% fix for page header.
 * LOOK: "Example code" field now use PRE tag for better rendering of source code.
 
-=== CureCode 0.9.9 - 26/07/2009 ===
+== CureCode 0.9.9 - 26/07/2009 ==
 
 * FEAT: Prefered filters and project can now be user-defined.
 * FEAT: Categories order can now be set by admin.
@@ -294,7 +298,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 
 * LOOK: Fixed borders issues in CSS (except for IE8)
 
-=== CureCode 0.9.8 - 26/05/2009 ===
+== CureCode 0.9.8 - 26/05/2009 ==
 
 * FEAT: "User" column added to tickets list page.
 * FEAT: Search text feature extended to comments.
@@ -307,7 +311,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 
 * LOOK: Textarea edit fields now enlarged to maximum width.
 
-=== CureCode 0.9.7 - 11/04/2009 ===
+== CureCode 0.9.7 - 11/04/2009 ==
 
 * FEAT: Dismissed tickets are now filtered out from "Active Priorities" and "Worst Severity" filters.
 * FEAT: Current project name added to "Add Ticket" form.
@@ -317,7 +321,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * FIX:	Front page stats now count "dismissed" tickets as closed.
 * FIX:	Message "n ticket(s) found" fixed for localization, now translates correctly in french.
 
-=== CureCode 0.9.6 - 21/01/2009 ===
+== CureCode 0.9.6 - 21/01/2009 ==
 
 * FEAT: Ticket submitter can now delete his ticket.
 * FEAT: Admin can now delete any ticket.
@@ -329,12 +333,12 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 
 * LOOK: Input fields and buttons border width reduced to 1 pixel.
 
-==== Migration Changelog ====
+=== Migration Changelog ===
 
 * "Response" AltME Tracker field now mapped to a comment in CC (keeping the original response's date) rather than using the "Code Example" field.
 * There's no more data to migrate to CC from AltME, so the migration is considered finished (meaning that old tickets can now be changed safely in CC).
 
-=== CureCode 0.9.5 - 05/12/2008 ===
+== CureCode 0.9.5 - 05/12/2008 ==
 
 * FEAT: Added Preset ticket list filters (from AltME Tracker)
 * FEAT: Added search ticket by text feature
@@ -350,13 +354,13 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * LOOK: Minor positionning enhancements of login block in home page.
 * LOOK: "Description" and "Code example" sections default height reduced.
 
-==== Migration Changelog ====
+=== Migration Changelog ===
 
 * Ticket submitting users are now migrated too
 * Target projects list reduced to only one : "Rebol 3.0"
 * Fixed wrong tickets ID passed to 'add-log (for proper ticket's logs)
 
-=== CureCode 0.9.4 Changelog ===
+== CureCode 0.9.4 Changelog ==
 
 * When session times out, user is redirected to login page.
 * Fixed the "Developer" access right level issues.
@@ -364,7 +368,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 * Once logged in, users start at the ticket page list directly.
 * Several minor bug fixes
 
-=== Todo-List (by priority) ===
+== Todo-List (by priority) ==
 
 # "View Tickets" custom and persistent filters (can survive to RSP sessions).
 # API for external access :
@@ -376,7 +380,7 @@ Returns ticket detailed informations. Optional parameters can be specified to ge
 # In "All Projects" view, there should be a "Project" column.
 # Improve the UI of the home page when logged.
 
-==== Tasks done ====
+=== Tasks done ===
 
 # Define a backup procedure and find a backup server.
 # Navigation buttons in Ticket page to walk back and forth in a filtered view.
