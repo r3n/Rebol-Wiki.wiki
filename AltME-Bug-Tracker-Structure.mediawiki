@@ -2,29 +2,29 @@
 
 This document describes the structure of the data file for the AltME bug tracker available to R3 developers. It may be useful for scripts where we need to extract information from the tracker for display in other ways than normally available.
 
-== Track.set File ==
+= Track.set File =
 
 The '''track.set''' file contains all bug reports for the r3-alpha world. It's available in your AltME directory under '''worlds/r3-alpha/track/track.set'''.
 
 If your script is located in a directory relative to where track.set resides, you can always CHANGE-DIR to the track directory relatively and then use this line to load the track.set file into your script:
 
-<pre>
+```rebol
 tracker-data: load/all %track.set
-</pre>
+```
 
 Then to read each bug report, start from the second element in TRACKER-DATA:
 
-<pre>
+```rebol
 foreach report next tracker-data [
   ; parse report
 ]
-</pre>
+```
 
-== Report Structure ==
+= Report Structure =
 
 If you were to PARSE a single report, the structure is like this:
 
-<pre>
+```rebol
 parse report [
   set bug-number      integer!   ; Bug Number
   set bug-modified    date!      ; Bug Modification Date
@@ -57,21 +57,21 @@ parse report [
                         integer! ; Unknown
                       ]
 ]
-</pre>
+```
 
-== Word Blocks ==
+= Word Blocks =
 
 Some integers in the parse block above are representing values in the following blocks:
 
-<pre>
+```rebol
 types:     [Bug Wish Issue Note Nuts]
 statuses:  [Submitted Reviewed Problem Waiting Deferred Dismissed Pending Built Tested Complete]
 projects:  ["AltME" "AltServe" "WNS Server" "User Guide" "Website" "Other Code"]
 platforms: ["All" "N/A" "Windows" "Mac OSX" "Linux x86 libc6" "FreeBSD x86"]
-</pre>
+```
 
 You can copy this structure into your own script for easy parsing of a bug report.
 
-==Cookbook References==
+= Cookbook References =
 
 {{:Cookbook References}}
