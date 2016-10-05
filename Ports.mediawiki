@@ -1,8 +1,8 @@
+Ports are used to access external series such as files, networks, consoles, events, databases, and more.
+
 __TOC__
 
-'''Ports are used to access external series such as files, networks, consoles, events, databases, and more.'''
-
-== Introduction ==
+= Introduction =
 
 '''Ports are essential to all Rebol programs.''' A port is used to transfer data to and from files, to communicate over networks, to output and input to the console, to detect events, such as mouse clicks on a user interface, to access databases, and more.
 
@@ -10,7 +10,7 @@ This document will describe the basic concepts of ports and how they are used. A
 
 Most ports are implemented at the OS layer using [[Devices]] and are not necessary to your usage or understanding of ports in general.
 
-=== Motivation ===
+== Motivation ==
 
 You may be asking yourself, "Why do I need to know this?" The answer is as simple as asking yourself, is a program useful without I/O (input and output)? In Rebol, it is through ports that all I/O happens.
 
@@ -18,7 +18,7 @@ Yes, often the usage of a port will be hidden behind some other function. For ex
 
 So, although you may not need a deep knowledge of ports, at least some understanding of what's going on will be helpful in using Rebol.
 
-=== Changes from Rebol 2 ===
+== Changes from Rebol 2 ==
 
 The Rebol 3 port system uses many of the same basic concepts as Rebol 2, ''but its design is completely different''.
 
@@ -28,37 +28,37 @@ Rebol 2 ports were first introduced in the ''Rebol/Core Users Guide'', [http://w
 
 The big changes are:
 
-*The port object is completely different. It has been optimized and structured to be more efficient.
-*The structure of a scheme is completely new and more defined.
-*Ports normally read and write binary, not strings. This change is mainly the result of Unicode which can be encoded in many different ways. Therefore, a string must be decoded using an appropriate method.
-*Many of the port action refinements have been removed, because they are no longer useful.
-*Asynchronous I/O works differently.
+* The port object is completely different. It has been optimized and structured to be more efficient.
+* The structure of a scheme is completely new and more defined.
+* Ports normally read and write binary, not strings. This change is mainly the result of Unicode which can be encoded in many different ways. Therefore, a string must be decoded using an appropriate method.
+* Many of the port action refinements have been removed, because they are no longer useful.
+* Asynchronous I/O works differently.
 
 What does this mean? In general, code written for ports that runs in Rebol 2 will not work in Rebol 3. You will need to rewrite your code, at least at the level of the port interfaces. If you need your code to work in Rebol 2 and 3, we suggest that you cleanly isolate your port functions within higher level functions. For well written code, you will find that the difference only amounts to a few lines of code, perhaps two or three pages maximum, for sophisticated applications.
 
-== Basic Concepts ==
+= Basic Concepts =
 
 As stated above, a port is used to transfer data. However, the basic port definition is a bit more general than that. A port is actually more like a ''stream of data'' that undergoes some type of exchange, transformation, or effect.
 
 For example, a port is often used for I/O functions such as:
 
-*'''console''' input and output
-*'''file''' reading and writing
-*'''directories''' of files
-*'''network''' transferring of data
-*'''event handling''', such as mouse clicks or keyboard input
-*'''database access'''
+* '''console''' input and output
+* '''file''' reading and writing
+* '''directories''' of files
+* '''network''' transferring of data
+* '''event handling''', such as mouse clicks or keyboard input
+* '''database access'''
 
 But, a port can also be used for other types of functions:
 
-*'''image conversion''' - such as encoding or decoding a JPEG file.
-*'''sound conversion''' - such as encoding or decoding an audio file
-*'''checksum computation''' - keeping a running checksum
-*'''compression and decompression''' of data
-*'''encryption and decryption''' of data
-*'''other codecs''' for encoding and decoding data formats
+* '''image conversion''' - such as encoding or decoding a JPEG file.
+* '''sound conversion''' - such as encoding or decoding an audio file
+* '''checksum computation''' - keeping a running checksum
+* '''compression and decompression''' of data
+* '''encryption and decryption''' of data
+* '''other codecs''' for encoding and decoding data formats
 
-=== Related to Series ===
+== Related to Series ==
 
 As you know, Rebol is built on the concept of a [http://www.rebol.com/docs/core23/rebolcore-6.html - Series].
 
@@ -70,38 +70,38 @@ In Rebol 2, ports were built on a pure series model. However, we found this appr
 
 For example, a file can be thought of as a stream of bytes. But, a file also has other important attributes such a file name, a location within a directory, creation and modification dates, permissions like read-only or allow execution, and ownership information. These attributes fall outside of a pure series model.
 
-=== New Definition ===
+== New Definition ==
 
 Rebol 3 moves away from the pure series model of Rebol 2 and more toward an I/O stream model. Now it is closer to the concept found in other programming environments and languages.
 
 So, a port can be defined as:
 
-*'''a series of values''' - such as a sequence of bytes
-*'''holds state information''' - such as file attributes
-*can '''access the external world''' - network communication, for example
-*'''can have side effects''' - internal changes, such as compression
+* '''a series of values''' - such as a sequence of bytes
+* '''holds state information''' - such as file attributes
+* can '''access the external world''' - network communication, for example
+* '''can have side effects''' - internal changes, such as compression
 
 The pure series model is gone. Ports are more pragmatic now, and this has resulted in a port system that is cleaner, smaller, faster, and more extensible than ever before.
 
-=== Main Components ===
+== Main Components ==
 
 A port consists of these main ideas:
 
-#'''A name''' that specifies the general type of port (scheme)
-#'''An object''' that holds information (state of port)
-#'''A set of functions''' that are applied to that object (actions)
+# '''A name''' that specifies the general type of port (scheme)
+# '''An object''' that holds information (state of port)
+# '''A set of functions''' that are applied to that object (actions)
 
 The name of a port is called a ''''scheme''''. Example schemes are:
 
-*'''console'''
-*'''file'''
-*'''dir''' - file directory
-*'''event''' - gui events (mainly)
-*'''TCP''' - networking
-*'''HTTP''' - web connections
-*'''clipboard''' - cut and paste
-*'''sound''' - for audio output
-*'''system''' - system state changes
+* '''console'''
+* '''file'''
+* '''dir''' - file directory
+* '''event''' - gui events (mainly)
+* '''TCP''' - networking
+* '''HTTP''' - web connections
+* '''clipboard''' - cut and paste
+* '''sound''' - for audio output
+* '''system''' - system state changes
 
 Many other types of schemes can exist, and they are often built on top of lower level schemes. For example, FTP for file transfer is built on the TCP networking scheme.
 
@@ -116,31 +116,31 @@ the first scheme is TCP; the second is HTTP. (Note that this is consistent with 
 
 The object holds information such as:
 
-*the type of the port (file, network, database, etc.)
-*the name and location (path) of a file
-*the URI of a network connection
-*a network host name and port number
-*a buffer of data being transferred
-*date and time info
-*structures used by external devices
+* the type of the port (file, network, database, etc.)
+* the name and location (path) of a file
+* the URI of a network connection
+* a network host name and port number
+* a buffer of data being transferred
+* date and time info
+* structures used by external devices
 
 This object is of a specific Rebol ''datatype'', called a ''PORT!''
 
 Specific ''action functions'' can be applied to a port. Some common actions are:
 
-*'''make''' - create a new port
-*'''open''' - initialize the port
-*'''close''' - finalize the port
-*'''read''' - read data from port
-*'''write''' - write data to port
-*'''query''' - get other information from port
-*'''update''' - detect external changes to the port
+* '''make''' - create a new port
+* '''open''' - initialize the port
+* '''close''' - finalize the port
+* '''read''' - read data from port
+* '''write''' - write data to port
+* '''query''' - get other information from port
+* '''update''' - detect external changes to the port
 
 But, there are many other actions as well, as generally defined by Rebol datatypes.
 
-== Using Ports ==
+= Using Ports =
 
-=== Two Basic Methods ===
+== Two Basic Methods ==
 
 There are two basic methods to use a port: '''implicit''' and '''explicit'''.
 
@@ -164,7 +164,7 @@ close file
 
 then you are using '''explicit''' ports. Here you specify each action separately. You '''open''' the port, then '''read''' and '''write''' to the port, and then '''close''' the port. Each action must be specified.
 
-=== Fast and Easy ===
+== Fast and Easy ==
 
 Implicit ports are the fast and easy way to perform various I/O actions in Rebol.
 
@@ -201,7 +201,7 @@ Other schemes do not support implicit usage. For example:
 
 This error occurs because TCP does not support an implicit '''read''' action. That's because TCP is a lower level scheme that requires a higher level protocol in order to be useful.
 
-=== Full Control ===
+== Full Control ==
 
 Explicit ports give you full control over each I/O action. 
 For example, let's say you want to read a large file in small 20000 byte chunks. You might use these steps:
@@ -230,17 +230,17 @@ da-tail: read/seek/part file 56000 4000
 close file
 ```
 
-== Port Details ==
+= Port Details =
 
 This section describes some of the important concepts you need to know about ports.
 
-=== Port Datatype ===
+== Port Datatype ==
 
 A port is a Rebol datatype. If you use explicit ports, you will need to use the port datatype as ''a type of handle'' to access the port. If you've used handles before in other languages, that concept is probably familiar to you already.
 
 In Rebol a port is very similar to an object because it stores information in named fields. We often call these fields ''the state'' of the port. When various actions are performed, the state will change, depending on the action. A port differs from an object in that it responds in a special way to specific datatype actions such as '''open''', '''read''', '''write''', and several others.
 
-=== Port Schemes ===
+== Port Schemes ==
 
 A ''scheme'' is a type of port.
 
@@ -254,7 +254,7 @@ The Rebol system manages a list of available schemes. These schemes can be built
 
 A lot more about schemes can be found in the [[Port Implementation]] section.
 
-=== Making Ports ===
+== Making Ports ==
 
 All ports are made from a ''spec'' -- a specification of the port's attributes. As you have seen above, the spec can be something quite simple, such as a file name or URL. But, a port spec can also be a block that includes many fields to indicate various options for the port.
 
@@ -299,7 +299,7 @@ will create a new port and also perform initializations associated with the '''o
 
 More details about '''open''' are discussed later.
 
-=== Port Actions ===
+== Port Actions ==
 
 Port actions can be thought of as functions that act on ports. 
 
@@ -366,28 +366,28 @@ All of the port actions are provided with the port (or spec in the case of impli
 
 See the [[Port Examples]] section for various examples of how to use port actions.
 
-=== Asynchronous Usage ===
+== Asynchronous Usage ==
 
 Actions on a port can be ''synchronous'' or ''asynchronous''. 
 
 In general:
 
-*'''Synchronous actions''' will not return until the requested function has completed.
-*'''Asynchronous actions''' will return as soon as possible, even if the function is still being performed.
+* '''Synchronous actions''' will not return until the requested function has completed.
+* '''Asynchronous actions''' will return as soon as possible, even if the function is still being performed.
 
 Both modes are useful, depending on program requirements.
 
 Whether an action happens asynchronously depends on a few things. Here are the basic rules:
 
-*Implicit port usage is synchronous. This provides ease-of-use.
-*Explicit port usage is asynchronous, but only if the port scheme supports it and an awake handler has been provided.
-*Some actions are synchronous, even when applied to an asynchronous port.
+* Implicit port usage is synchronous. This provides ease-of-use.
+* Explicit port usage is asynchronous, but only if the port scheme supports it and an awake handler has been provided.
+* Some actions are synchronous, even when applied to an asynchronous port.
 
 Note that it is possible to operate an asynchronous port in a synchronous manner, when so desired. But, it is not possible to operate a synchronous port in an asynchronous manner. (To do so, you must use a Rebol task as an asynchronous thread.)
 
 See the [[Port Examples]] page for examples of both modes of operation.
 
-== Error Handling ==
+= Error Handling =
 
 In general, port actions can generate errors in the same way as other Rebol functions, and you can catch and process these ''error exceptions'' in the same way.
 
@@ -427,7 +427,7 @@ if error? err [
 
 For asynchronous port operation, error handling can be a bit more complicated. ''(And more work is needed here.)''
 
-==Special Notes==
+= Special Notes =
 
 [[Port Examples]] - examples of how to use ports
 
