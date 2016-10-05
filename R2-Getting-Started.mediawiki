@@ -1,20 +1,17 @@
-__NOTOC__
-
 Getting started with Rebol is really simple.
 
-== Download Rebol 2 for your platform==
+= Download Rebol 2 for your platform =
 
 Free downloads for students, educators, hobbyists, and small organizations:<P>
 
-'''Rebol/View 2.7 for Graphical Applications''' http://www.rebol.com/view-platforms.html <BR>
-Designed for graphical applications on end-user systems. <BR><BR>
+; [http://www.rebol.com/view-platforms.html Rebol/View 2.7 for Graphical Applications]
+: Designed for graphical applications on end-user systems. <BR><BR>
+; [http://www.rebol.com/platforms.html Rebol/Core 2.7 for Server Applications]
+: Don't need graphics? Download Rebol/Core <BR><BR>
 
-'''Rebol/Core 2.7 for Server Applications''' http://www.rebol.com/platforms.html<BR>
-Don't need graphics? Download Rebol/Core <BR><BR>
+Advanced commercial Rebol programming applications and services are at http://www.rebol.com/products.html
 
-Advanced commercial Rebol programming applications and services are at http://www.rebol.com/products.html>
-
-==Setup==
+= Setup =
 
 Rebol installation is quite easy but we suggest you to read the following documentation.
 
@@ -22,21 +19,20 @@ http://www.rebol.com/docs/setup.html
 
 Getting started with Linux is slightly different see: [[Setting up in Linux]] .
 
-==Examples==
+= Examples =
 
 In the Rebol desktop click on the Rebol icon at the top, select DEMOS and choose one. With left mouse click you start the demo. With right mouse click you see the notes and if you click on the EDIT button the source of the demo will open.
 
 You will be amazed of how small are all Rebol applications.
 
-==Documentation==
+= Documentation =
 
-The main documentation source page is: [[R2_Documentation|Documentation]]<BR><BR>
+The main documentation source page is: [[R2 Documentation|Documentation]]
+
 [http://www.rebol.com/docs/quick-start.html Quick Start] By Carl Sassenrath.
-<BR>
+
 [http://www.rebol.com/docs/quick-start2.html Quick Start Part 2] By Carl Sassenrath.
-<BR>
+
 [http://musiclessonz.com/rebol_tutorial.html Rebol Programming For The Absolute Beginner] By Nick Antonaccio.
 
-<BR>
-[[Rebol2:TenMinutesGuide|Ten minutes with Rebol 2]]  A short introduction.
-<BR>
+[[Rebol2:TenMinutesGuide|Ten minutes with Rebol 2]] A short introduction.
