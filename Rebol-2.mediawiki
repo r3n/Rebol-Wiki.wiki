@@ -1,6 +1,6 @@
 __NOTOC__
 
-* '''[[Rebol_2#What Is Rebol|Introduction]]''' 
+* '''[[Rebol 2#What Is Rebol|Introduction]]''' 
 
 * '''[[R2_Getting_Started|Getting Started With Rebol]] <small>''start here''</small>
 
