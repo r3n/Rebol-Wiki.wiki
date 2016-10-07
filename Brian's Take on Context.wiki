@@ -4,15 +4,21 @@ This page documents a number of pending issues in the Rebol 3 definition, design
 
 We must precisely define how math for [[percent]] works. It makes sense that:
 
-   5% + 10% = 15%
+```rebol
+5% + 10% = 15%
+```
 
 But does:
 
-   5% + 10 = 10.5 or 15?
+```rebol
+5% + 10 = 10.5 or 15?
+```
 
 And, the same is true for:
 
-   10 + 5%
+```rebol
+10 + 5%
+```
 
 = Set-Words in Function Specs =
 
@@ -20,16 +26,20 @@ Set-words in function specs will get a new meaning to allow special function mod
 
 Examples:
 
-    f1: func [a [integer!] return: [integer!]]
-    f2: func [a b options: [protect]]
-    f3: func [a b trace: [enter exit]]
+```rebol
+f1: func [a [integer!] return: [integer!]]
+f2: func [a b options: [protect]]
+f3: func [a b trace: [enter exit]]
+```
 
 = Function Input Stream Access =
 
-Should a function have access to its input evaluation stream. For example, if F1 is a function, do we allow:
+Should a function have access to its input evaluation stream. For example, if '''F1''' is a function, do we allow:
 
-    F1 10 "test"
+```rebol
+F1 10 "test"
+```
 
-where F1 can access the block from the point of [10 "test"].
+where '''F1''' can access the block from the point of '''[10 "test"]'''.
 
 It may be possible to redefine the :word function spec meaning (which does almost the same thing as 'word) to allow this.
