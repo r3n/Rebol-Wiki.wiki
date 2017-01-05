@@ -1,6 +1,6 @@
 {{Cookbook|title=REBOL/Services Tutorial|author=Carl Sassenrath|level=2|category=REBOL/Services}}
 
-==Introduction==
+= Introduction =
 
 Rebol/Services are similar to web services (SOA), but in only a few KB, not GB. They operate using Rebol's dialecting methods (tiny domain specific languages) rather than document markup and RPC/RMI. They support strong authentication and encryption methods, and much more.
 
@@ -8,7 +8,7 @@ The R/S design provides an easy way to send requests to Rebol-based services on 
 
 This document was written for those who want to understand Rebol/Services and how to use them but don't have the time to read dozens of pages of technical documentation. The information included here should be enough to get you started on your own simple scripts and applications, but advanced users will find it beneficial to read some of the other Rebol/Service technical documents.
 
-==What are Rebol/Services?==
+= What are Rebol/Services? =
 
 It's easy to just take off and start using Rebol/Services, but before you do, you may want to get a basic understanding of what they are and how they work.
 
@@ -16,7 +16,7 @@ Rebol/Services provides a simple, elegant way to share information between compu
 
 Rebol/Services implements a concept called a '''service oriented architecture''' or '''SOA''' for short. The basic idea of an SOA is that you send a request message to another program (a "service") that attempts to fulfill the request and return the result.
 
-===Benefits of Services===
+== Benefits of Services ==
 
 The primary benefits of Rebol/Services are:
 
@@ -35,31 +35,43 @@ The primary benefits of Rebol/Services are:
 
 A more detailed list of benefits can be found in this [[Rebol/Services Benefits|recipe]].
 
-===Types of Services===
+== Types of Services ==
 
 As an SOA, Rebol/Services gives you an easy way to create a wide variety of applications such as:
 
-*Secure file sharing
-*Remote server administration
-*Source code management
-*Document collaboration
-*Web site updating
-*Message exchange including IM
-*Task management
-*Credit card processing
-*Time services
-*User polling and voting
-*Resource reservation systems
-*Accounting applications
-*Expense reporting
+* Secure file sharing
+
+* Remote server administration
+
+* Source code management
+
+* Document collaboration
+
+* Web site updating
+
+* Message exchange including IM
+
+* Task management
+
+* Credit card processing
+
+* Time services
+
+* User polling and voting
+
+* Resource reservation systems
+
+* Accounting applications
+
+* Expense reporting
 
 There is really no end to this list because it only takes a page or two to implement most services. I'm sure you can imagine many other uses as well.
 
-==How Services Work==
+= How Services Work =
 
 It's really quite simple, and that's one of the good things about it. To use a service, you send it a request. It processes the request and sends back a result. The service can be anywhere. It might be on a server in some remote location, or on another client in your local network, or in another process on the same machine. It does not matter.
 
-===The Request/Result Sequence===
+== The Request/Result Sequence ==
 
 Let's take a closer look at the sequence:
 
@@ -72,7 +84,7 @@ Let's take a closer look at the sequence:
 
 All transfers both to and from the service are always encrypted. A variety of encryption strengths are provided. They are described in the [[REBOL/Services Security |Rebol/Services Security recipe]].
 
-===Example Requests===
+== Example Requests ==
 
 What does a request block look like? It depends on the service. For example, the request can be as simple as this block:
 
@@ -100,7 +112,7 @@ A request can also include multiple command blocks. Here are three commands sent
 
 The result that is returned to the client will contain three result blocks.
 
-===Example Results===
+== Example Results ==
 
 The results that are returned from a service consist of two parts: a success indicator and a block that holds the resulting values. For example, the time command above might return:
 
@@ -128,13 +140,13 @@ done [reply seq 1 service "Generic Service" commands 1 time 0:00:01]
 
 The '''done''' word indicates that no errors occurred and the request was fully processed. This makes it simple to check that your request succeeded, even if it contains multiple commands. The block contains summary information about the processing of the request. Most of the time you can safely ignore this information.
 
-==Accessing A Service==
+= Accessing A Service =
 
 Ok, now let's take a look at how to access a Rebol/Service.
 
 Services are implemented in Rebol through a function-based interface. This approach keeps the interface very simple, minimizing what a user has to know to make it work. However, under the hood, Rebol's asynchronous port mechanism is used, allowing advanced developers a greater degree of control.
 
-===The Simplest Example===
+== The Simplest Example ==
 
 To get started as a beginner, it's best to just look at an example line of code that accesses a service:
 
@@ -144,7 +156,7 @@ result: do-service tcp://server:8000 [time]
 
 This line sends a TIME request to a service, waits for a response, and returns the result. This is called a synchronous request. The do-service function waits until the server has processed the request before the function returns.
 
-===Asynchronous Access (No-wait)===
+== Asynchronous Access (No-wait) ==
 
 For some types of programs you will want to use an asynchronous request. This method does not wait for the result. You can either provide a function that is called when the result is received (a callback) or wait for the result.
 
@@ -166,7 +178,7 @@ result: wait-service req
 
 The request is sent and while it is being processed you can do other things. Then, when you need the result, you can wait for it.
 
-===Issuing Multiple Requests===
+== Issuing Multiple Requests ==
 
 The above examples provide the shortcut of allowing a URL to be provided for the service. However, most of the time in real applications you will not provide a URL each time. Instead, you will establish a connection that will remain open for multiple requests. This can be done with the open-service function:
 
@@ -190,7 +202,7 @@ close-service port
 
 It also turns out that you can use the send-service and login-service functions to open the port and keep it open. It is not necessary to use open-service only; however, open-service does allow the specification of special options to be used for the connection.
 
-===Service Request Functions===
+== Service Request Functions ==
 
 Here is a summary of the functions that are used for handling requests that are sent to a server. This implements the client API (application programming interface).
 
@@ -227,15 +239,17 @@ Here is a summary of the functions that are used for handling requests that are 
 |-
 |}
 
-==Service Requests==
+= Service Requests =
 
 A service request is a "command" block that is sent to the service by the do-service and send-service functions.
 
-===Single Requests===
+== Single Requests ==
 
 To keep the above examples simple, only a TIME request was used.
 
- result: do-service tcp://server:8000 [time]
+```rebol
+result: do-service tcp://server:8000 [time]
+```
 
 Single requests can be sent like this within a block. Here the TIME word is the request command, and does not require any other arguments.
 
@@ -256,7 +270,7 @@ result: do-service tcp://server:8000 [
 
 In this example, the photo.jpg is read as a binary file and is inserted into the request before it is sent.
 
-===Multiple Requests===
+== Multiple Requests ==
 
 The single request format is provided to keep simple code simple. The more general form allows multiple commands to be sent to a service within a single request. To do so, wrap each command in a block:
 
@@ -273,22 +287,25 @@ This example sends the four commands to the service with a single request. The r
 
 The paths uses for the file/put and file/get commands indicates that they are found in the file service context, not in the default home context. See the "Service Contexts" section below.
 
-===Requests are Dialected===
+== Requests are Dialected ==
 
 It is important to understand that service requests are Rebol dialects. That is, they do not call Rebol functions directly within the service, but are interpreted as a domain-specific sub-language.
 
 This approach:
 
-*Provides greater security because the Rebol language API is never directly executed.
-*Allows a greater range of expression than an RPC (remote procedure call) or RMI (remote method invocation). Commands sets can be full-featured sub-languages.
-*Requires very little code to implement services in comparison to other approaches.
-*Makes them easy to test. The command dialects are handled by the PARSE function which can be easily called and debugged in a stand-alone manner during development. The service does not need to be put online to be extensively tested.
+* Provides greater security because the Rebol language API is never directly executed.
 
-==Service Results==
+* Allows a greater range of expression than an RPC (remote procedure call) or RMI (remote method invocation). Commands sets can be full-featured sub-languages.
+
+* Requires very little code to implement services in comparison to other approaches.
+
+* Makes them easy to test. The command dialects are handled by the PARSE function which can be easily called and debugged in a stand-alone manner during development. The service does not need to be put online to be extensively tested.
+
+= Service Results =
 
 A service result is one or more values returned as the result of a service request.
 
-===Single, Simple Results===
+== Single, Simple Results ==
 
 The '''do-service''' function provides a simplification of results for singular requests. This can be seen in the following examples:
 
@@ -305,7 +322,7 @@ In both cases, the result is returned as a single value. This is only true for t
 
 We may want to re-evaluate whether we really want this mode of operation. It is similar in behavior to the LOAD function, which if not known to the user, can lead to errors. Contact me if you have an opinion on this issue.
 
-===Multiple Results===
+== Multiple Results ==
 
 When multiple commands are sent to a service within a single request, their results are returned as multiple blocks. Here is an example of the result coming from a multiple command request:
 
@@ -330,7 +347,7 @@ It is possible, depending on special request options selected, for you to get mi
 
 In addition, the result block may include an optional header that summarizes the request results, including other details that go beyond the scope of this document.
 
-==Service Command Contexts==
+= Service Command Contexts =
 
 A server can incorporate multiple service command contexts. Each context provides a command set for a particular service. For example, the default (built-in) server provides these contexts:
 
@@ -369,15 +386,17 @@ You can change the command context as many times as you want within the same req
 
 Here the TIME command is part of the home service, not the admin service.
 
-==Creating a Service==
+= Creating a Service =
 
 Now that you know how to access Rebol/Services, here are the basics for creating a service.
 
-===The Simplest Server===
+== The Simplest Server ==
 
 This example starts a server, but does not specify any of its own custom services. It will use the built-in services (home, admin, and file as described above.)
 
- service: start-service tcp://:8000
+```rebol
+service: start-service tcp://:8000
+```
 
 The server uses direct TCP on port 8000. It will immediately begin processing requests.
 
@@ -392,7 +411,7 @@ stop-service service
 
 The server will continue running until you press the enter key. When you press the enter key, it will shutdown the service.
 
-===Creating Your Own Service===
+== Creating Your Own Service ==
 
 To create your own service, all you need to do is create a service context with a command dialect.
 
@@ -450,7 +469,3 @@ service: start-service/options tcp://:8000 [
 ```
 
 It is also possible to add the service to the server configuration by using the handle-service function, but this feature will be covered in a separate recipe.
-
-== Cookbook References ==
-
-{{:Cookbook References}}
