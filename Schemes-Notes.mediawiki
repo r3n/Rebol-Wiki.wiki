@@ -4,7 +4,7 @@ Ports access external series such as files, networks, consoles, events, database
 
 In Rebol 3.0, the port system has be completely redesigned to make it simpler, faster, and easier to use. Substantial effort has been made to remove the majority of the complex internal mechanisms and replace it with a smart streamlined system.
 
-== Architecture ==
+= Architecture =
 
 The diagram below shows the basic relationship between '''schemes, ports, requests,''' and '''devices''':
 
@@ -25,7 +25,7 @@ Only ports that require native support need requests and ports. Higher level por
 
 The primary benefit of this design is that it formalizes a method for accessing a wide range of devices without expanding the Rebol-to-environment API for each device. In a way, it implements a mini operating system to keep Rebol as system-independent as possible.
 
-== Schemes ==
+= Schemes =
 
 '''A scheme specifies a type of port.'''
 
@@ -37,7 +37,7 @@ http://host/path
 
 Here HTTP is the scheme name in the URL.
 
-=== Built-in schemes ===
+== Built-in schemes ==
 
 A variety of schemes are built-into Rebol 3 and can be used immediately on boot.
 
@@ -92,7 +92,7 @@ or:
 foreach val get system/schemes [print [val/name val/title]]
 ```
 
-=== Scheme object structure ===
+== Scheme object structure ==
 
 The scheme object is defined in system/standard as:
 
@@ -123,13 +123,13 @@ Where:
 ; awake
 : a callback function that is invoked when new events arrive for a port of this scheme type.
 
-=== Adding a new scheme ===
+== Adding a new scheme ==
 
 The '''make-scheme''' function creates a new scheme from a block object specification.
 
 (show example)
 
-== Ports ==
+= Ports =
 
 '''A port is an active instance of a scheme.'''
 
@@ -137,7 +137,7 @@ For example, when you open a file, the system creates a port from the file schem
 
 The Rebol 3 design for ports is more streamlined than the prior version - providing faster access and with less memory.
 
-=== Port object structure ===
+== Port object structure ==
 
 The standard port object has been substantially reduced in size and complexity from Rebol 2. The new object is defined by system/standard as:
 
@@ -172,27 +172,27 @@ This object is converted to a PORT datatype during the port's initialization seq
 
 Specific types of ports (schemes) are allowed to extend this structure for their own purposes, but developers should avoid unnecessary fields (bloat).
 
-=== Port specification object ===
+== Port specification object ==
 
-=== Port actor functions ===
+== Port actor functions ==
 
-=== Port awake functions ===
+== Port awake functions ==
 
 Make note about return value. A TRUE will satisfy a WAIT, but other values do not.
 
-== Event processing ==
+= Event processing =
 
 notes about system port as primary dispatcher
 
-== Devices and Requests ==
+= Devices and Requests =
 
 covered in separate document
 
-== ...Other Notes... ==
+= ...Other Notes... =
 
-== FAQ ==
+= FAQ =
 
-=== What is a scheme? ===
+== What is a scheme? ==
 
 A scheme is a set of definitions and functions (an object!) that handle 
 the operations for a specific kind of port. Ports are made from scheme 
@@ -209,7 +209,7 @@ which looks at the scheme name (the part before '''://'''), creates a '''port!''
 using the matching scheme definition, and calls the actor func defined
 in that scheme that matches the original action (open, read, etc.).
 
-=== How do I create a scheme? ===
+== How do I create a scheme? ==
 
 A scheme is defined by calling the '''make-scheme''' function. There are a number
 of basic values you must set for a scheme to function correctly, but you 
@@ -219,13 +219,13 @@ do with any Rebol object.
 The spec you pass to '''make-scheme''' also contains ''actor'' functions that are
 mapped to port action calls.
 
-=== How do I create a new scheme? ===
+== How do I create a new scheme? ==
 
-=== How do I modify an existing scheme? ===
+== How do I modify an existing scheme? ==
 
 ?? What do you use as the prototype?
 
-=== What are the important elements of a scheme? ===
+== What are the important elements of a scheme? ==
 
 A scheme doesn't have many fields, but they're all important. All schemes
 MUST have a name, they SHOULD have a title, most will use the '''spec'''
@@ -254,9 +254,9 @@ And possibly also these:
 * rename
 * update
 
-=== What is the general architecture of a scheme? ===
+== What is the general architecture of a scheme? ==
 
-=== What are the standard scheme-related values in Rebol? ===
+== What are the standard scheme-related values in Rebol? ==
 
 ```rebol
 make-scheme
@@ -268,7 +268,7 @@ system/standard/scheme
 system/intrinsic/make-port
 ```
 
-== How does Rebol create ports from schemes? ==
+= How does Rebol create ports from schemes? =
 
 The creation process is something like this. Given this line:
 
@@ -303,7 +303,7 @@ p: open [
 ]
 ```
 
-== Getting started ==
+= Getting started =
 
 Before you write your first scheme, you should be familiar with the various
 data structures and functions the system uses when operating on ports. 
@@ -329,11 +329,11 @@ See '''system/intrinsic/make-port''' to see exactly how this all works.
 In general, '''port/state''' should be the internal state vars for the scheme that 
 users are never supposed to touch directly.
 
-== Reference ==
+= Reference =
 
-=== Objects / Data structures ===
+== Objects / Data structures ==
 
-==== system/standard/port ====
+=== system/standard/port ===
 
 ```rebol
 make object! [
@@ -347,7 +347,7 @@ make object! [
 ]
 ```
 
-==== system/standard/port-spec-head ====
+=== system/standard/port-spec-head ===
 
 ```rebol
 make object! [
@@ -357,7 +357,7 @@ make object! [
 ]
 ```
 
-==== system/standard/port-spec-net ====
+=== system/standard/port-spec-net ===
 
 ```rebol
 make object! [
@@ -369,7 +369,7 @@ make object! [
 ]
 ```
 
-==== system/standard/scheme ====
+=== system/standard/scheme ===
 
 ```rebol
 make object! [
@@ -442,7 +442,7 @@ init: func [port] [ ; called for MAKE on PORT (also for direct actions)
 ; Title
 : not sure it is used at this point. i guess for reflectivity (ie. show '''port/scheme/title''' and '''port/spec/title''' to user)
 
-== Actors ==
+= Actors =
 
 When Rebol evaluates an action, and the next value is a port, that action is
 dispatched to an actor func for the port. For example
@@ -459,7 +459,7 @@ funcs must be compatible with the associated actions that will call them.
 series actions: insert, etc.
 ;create, delete, open, close, read, write, open?, query, update, rename
 
-=== Atomic actors ===
+== Atomic actors ==
 
 Quite often, ports are used to make easy calls like:
 
@@ -516,35 +516,35 @@ don't hold a reference to the port, so it will be garbage collected, which
 will automatically close it. Of course, if you prefer, you can add the 
 extra code to track whether you opened the port and close it before exiting.
 
-== Port Actions ==
+= Port Actions =
 
-=== Close ===
-
-Should return the port.
-
-=== Create ===
-
-=== Delete ===
-
-=== Open ===
+== Close ==
 
 Should return the port.
 
-=== Open? ===
+== Create ==
+
+== Delete ==
+
+== Open ==
+
+Should return the port.
+
+== Open? ==
 
 Should return a logic! value.
 
-=== Query ===
+== Query ==
 
 Returns the schemes '''info'''.
 
-=== Read ===
+== Read ==
 
 Should return the data read from the port.
 
-=== Rename ===
+== Rename ==
 
-=== Update ===
+== Update ==
 
 === Write === 
 
@@ -552,7 +552,7 @@ Common return values are the length of the data written or a logic value
 indicating success or failure. 
 
 
-== Series Actions ==
+= Series Actions =
 
 === append === 
 
@@ -578,7 +578,7 @@ indicating success or failure.
 
 === insert === 
 
-=== length? ===
+== length? ==
 
 === modify === 
 
@@ -600,9 +600,9 @@ indicating success or failure.
 
 === tail === 
 
-=== tail? ===
+== tail? ==
 
-== Functions ==
+= Functions =
 
 * make-port
 
@@ -804,7 +804,7 @@ make port! [
 
 * SVN
 
-=== File schemes ===
+== File schemes ==
 
 * zip, rar, etc.
 * tar
