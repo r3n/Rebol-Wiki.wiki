@@ -1,3 +1,9 @@
+The following page includes a list of actions that can be used as PORT/ACTORS and their description strings.
+
+''At this time, this list is not considered exhaustive.''
+
+= Port Actors =
+
 ; Append
 : Inserts element(s) at tail; for series, returns head.
 ; At
