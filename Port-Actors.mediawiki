@@ -4,69 +4,353 @@ The following page includes a list of actions that can be used as PORT/ACTORS an
 
 = Port Actors =
 
-; Append
-: Inserts element(s) at tail; for series, returns head.
-; At
-: Returns the series at the specified index.
-; Back
-: Returns the series at its previous position.
-; Change
-: Replaces element(s); returns just past the change.
-; Clear
-: Removes elements from current position to tail; returns at new tail.
-; Close
-: Closes a port.
-; Copy
-: Copies a series, object, or other value.
-; Create
-: Send port a create request.
-; Delete
-: Send port a delete request.
-; Find
-: Searches for a value; for series returns where found, else none.
-; Head
-: Returns the series at its beginning.
-; Head?
-: Returns TRUE if a series is at its beginning.
-; Index?
-: Returns the current position (index) of the series.
-; Insert
-: Inserts element(s); for series, returns just past the insert.
-; Length?
-: Returns the length (from the current position for series.)
-; Modify
-: Change mode or control for port or file.
-; Next
-: Returns the series at its next position.
-; Open
-: Opens a port; makes a new port from a specification if necessary.
-; Open?
-: Returns TRUE if port is open.
-; Past?
-: Returns TRUE if series is past its end.
-; Pick
-: Returns the value at the specified position.
-; Poke
-: Replaces an element at a given position.
-; Query
-: Returns information about a port, file, or URL.
-; Read
-: Read from a file, URL, or other port.
-; Remove
-: Removes element(s); returns same position.
-; Rename
-: Rename a file.
-; Select
-: Searches for a value; returns the value that follows, else none.
-; Skip
-: Returns the series forward or backward from the current position.
-; Tail
-: Returns the series just past its end.
-; Tail?
-: Returns TRUE if series is at or past its end; or empty for other types.
-; Take
-: Removes and returns one or more elements.
-; Update
-: Updates external and internal states (normally after read/write).
-; Write
-: Writes to a file, URL, or port - auto-converts text strings.
+== Append ==
+
+Inserts element(s) at tail; for series, returns head.
+
+```rebol
+series [series! port! map! gob! object! bitset!] "Any position (modified)"
+value [any-type!] "The value to insert"
+/part "Limits to a given length or position"
+length [number! series! pair!]
+/only {Only insert a block as a single value (not the contents of the block)}
+/dup "Duplicates the insert a specified number of times"
+count [number! pair!]
+```
+
+== At ==
+
+Returns the series at the specified index.
+
+```rebol
+series [series! gob! port!]
+index [number! logic! pair!]
+```
+
+== Back ==
+
+Returns the series at its previous position.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Change ==
+
+Replaces element(s); returns just past the change.
+
+```rebol
+series [series! gob! port!] "At position (modified)"
+value [any-type!] "The new value"
+/part {Limits the amount to change to a given length or position}
+length [number! series! pair!]
+/only {Only change a block as a single value (not the contents of the block)}
+/dup "Duplicates the change a specified number of times"
+count [number! pair!]
+```
+
+== Clear ==
+
+Removes elements from current position to tail; returns at new tail.
+
+```rebol
+series [series! port! map! gob! bitset! none!] "At position (modified)"
+```
+
+== Close ==
+
+Closes a port.
+
+```rebol
+port [port!]
+```
+
+== Copy ==
+
+Copies a series, object, or other value.
+
+```rebol
+value [series! port! map! object! bitset! any-function!] "At position"
+/part "Limits to a given length or position"
+length [number! series! pair!]
+/deep "Also copies series values within the block"
+/types "What datatypes to copy"
+kinds [typeset! datatype!]
+```
+
+== Create ==
+
+Send port a create request.
+
+```rebol
+port [port! file! url! block!]
+```
+
+== Delete ==
+
+Send port a delete request.
+
+```rebol
+port [port! file! url! block!]
+```
+
+== Find ==
+
+Searches for a value; for series returns where found, else none.
+
+```rebol
+series [series! gob! port! bitset! typeset! object! none!]
+value [any-type!]
+/part "Limits the search to a given length or position"
+length [number! series! pair!]
+/only "Treats a series value as only a single value"
+/case "Characters are case-sensitive"
+/any "Enables the * and ? wildcards"
+/with "Allows custom wildcards"
+wild [string!] "Specifies alternates for * and ?"
+/skip "Treat the series as records of fixed size"
+size [integer!]
+/last "Backwards from end of series"
+/reverse "Backwards from the current position"
+/tail "Returns the end of the series"
+/match {Performs comparison and returns the tail of the match}
+```
+
+== Head ==
+
+Returns the series at its beginning.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Head? ==
+
+Returns TRUE if a series is at its beginning.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Index? ==
+
+Returns the current position (index) of the series.
+
+```rebol
+series [series! gob! port! none!]
+/xy "Returns index as an XY pair offset"
+```
+
+== Insert ==
+
+Inserts element(s); for series, returns just past the insert.
+
+```rebol
+series [series! port! map! gob! object! bitset! port!] "At position (modified)"
+value [any-type!] "The value to insert"
+/part "Limits to a given length or position"
+length [number! series! pair!]
+/only {Only insert a block as a single value (not the contents of the block)}
+/dup "Duplicates the insert a specified number of times"
+count [number! pair!]
+```
+
+== Length? ==
+
+Returns the length (from the current position for series.)
+
+```rebol
+series [series! port! map! tuple! bitset! object! gob! struct! any-word! none!]
+```
+
+== Modify ==
+
+Change mode or control for port or file.
+
+```rebol
+target [port! file!]
+field [word! none!]
+value
+```
+
+== Next ==
+
+Returns the series at its next position.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Open ==
+
+Opens a port; makes a new port from a specification if necessary.
+
+```rebol
+spec [port! file! url! block!]
+/new {Create new file - if it exists, reset it (truncate)}
+/read "Open for read access"
+/write "Open for write access"
+/seek "Optimize for random access"
+/allow "Specifies protection attributes"
+access [block!]
+```
+
+== Open? ==
+
+Returns TRUE if port is open.
+
+```rebol
+port [port!]
+```
+
+== Past? ==
+
+Returns TRUE if series is past its end.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Pick ==
+
+Returns the value at the specified position.
+
+```rebol
+aggregate [series! map! gob! pair! date! time! tuple! bitset! port!]
+index {Index offset, symbol, or other value to use as index}
+```
+
+== Poke ==
+
+Replaces an element at a given position.
+
+```rebol
+series [series! port! map! gob! bitset!] "(modified)"
+index {Index offset, symbol, or other value to use as index}
+value [any-type!] "The new value (returned)"
+```
+
+== Query ==
+
+Returns information about a port, file, or URL.
+
+```rebol
+target [port! file! url! block!]
+/mode "Get mode information"
+field [word! none!] "NONE will return valid modes for port type"
+```
+
+== Read ==
+
+Read from a file, URL, or other port.
+
+```rebol
+source [port! file! url! block!]
+/part {Partial read a given number of units (source relative)}
+length [number!]
+/seek "Read from a specific position (source relative)"
+index [number!]
+/string {Convert UTF and line terminators to standard text string}
+/lines "Convert to block of strings (implies /string)"
+```
+
+== Remove ==
+
+Removes element(s); returns same position.
+
+```rebol
+series [series! gob! port! bitset! none!] "At position (modified)"
+/part "Removes multiple elements or to a given position"
+length [number! series! pair! char!]
+```
+
+== Rename ==
+
+Rename a file.
+
+```rebol
+from [port! file! url! block!]
+to [port! file! url! block!]
+```
+
+== Select ==
+
+Searches for a value; returns the value that follows, else none.
+
+```rebol
+series [series! port! map! object! none!]
+value [any-type!]
+/part "Limits the search to a given length or position"
+length [number! series! pair!]
+/only "Treats a series value as only a single value"
+/case "Characters are case-sensitive"
+/any "Enables the * and ? wildcards"
+/with "Allows custom wildcards"
+wild [string!] "Specifies alternates for * and ?"
+/skip "Treat the series as records of fixed size"
+size [integer!]
+/last "Backwards from end of series"
+/reverse "Backwards from the current position"
+```
+
+== Skip ==
+
+Returns the series forward or backward from the current position.
+
+```rebol
+series [series! gob! port!]
+offset [number! logic! pair!]
+```
+
+== Tail ==
+
+Returns the series just past its end.
+
+```rebol
+series [series! gob! port!]
+```
+
+== Tail? ==
+
+Returns TRUE if series is at or past its end; or empty for other types.
+
+```rebol
+series [series! gob! port! bitset! map!]
+```
+
+== Take ==
+
+Removes and returns one or more elements.
+
+```rebol
+series [series! port! gob! none!] "At position (modified)"
+/part "Specifies a length or end position"
+length [number! series! pair!]
+/deep "Also copies series values within the block"
+/last "Take it from the tail end"
+```
+
+== Update ==
+
+Updates external and internal states (normally after read/write).
+
+```rebol
+port [port!]
+```
+
+== Write ==
+
+Writes to a file, URL, or port - auto-converts text strings.
+
+```rebol
+destination [port! file! url! block!]
+data [binary! string! block!] "Data to write (non-binary converts to UTF-8)"
+/part "Partial write a given number of units"
+length [number!]
+/seek "Write at a specific position"
+index [number!]
+/append "Write data at end of file"
+/allow "Specifies protection attributes"
+access [block!]
+/lines "Write each value in a block as a separate line"
+```
