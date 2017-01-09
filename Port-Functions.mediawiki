@@ -9,7 +9,7 @@ Some fundamental changes have been made to ports.
 #By default, the string encoding is UTF-8, but others are allowed.
 #String terminators are converted as well. Rebol strings default to LF.
 
-=== READ is binary by default ===
+== READ is binary by default ==
 
 When you open a port (or read or write on an unopened file or URL), if you do not specify an encoding, the port will be opened as binary by default.
 
