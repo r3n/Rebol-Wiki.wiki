@@ -4,7 +4,221 @@ The following page includes a list of actions that can be used as PORT/ACTORS an
 
 = Port Actors =
 
-== Append ==
+== Object API ==
+
+=== Close ===
+
+Closes a port.
+
+```rebol
+port [port!]
+```
+
+=== Create ===
+
+Send port a create request.
+
+```rebol
+port [port! file! url! block!]
+```
+
+=== Delete ===
+
+Send port a delete request.
+
+```rebol
+port [port! file! url! block!]
+```
+
+=== Modify ===
+
+Change mode or control for port or file.
+
+```rebol
+target [port! file!]
+field [word! none!]
+value
+```
+
+=== Open ===
+
+Opens a port; makes a new port from a specification if necessary.
+
+```rebol
+spec [port! file! url! block!]
+/new {Create new file - if it exists, reset it (truncate)}
+/read "Open for read access"
+/write "Open for write access"
+/seek "Optimize for random access"
+/allow "Specifies protection attributes"
+access [block!]
+```
+
+=== Open? ===
+
+Returns TRUE if port is open.
+
+```rebol
+port [port!]
+```
+
+=== Query ===
+
+Returns information about a port, file, or URL.
+
+```rebol
+target [port! file! url! block!]
+/mode "Get mode information"
+field [word! none!] "NONE will return valid modes for port type"
+```
+
+=== Read ===
+
+Read from a file, URL, or other port.
+
+```rebol
+source [port! file! url! block!]
+/part {Partial read a given number of units (source relative)}
+length [number!]
+/seek "Read from a specific position (source relative)"
+index [number!]
+/string {Convert UTF and line terminators to standard text string}
+/lines "Convert to block of strings (implies /string)"
+```
+
+=== Rename ===
+
+Rename a file.
+
+```rebol
+from [port! file! url! block!]
+to [port! file! url! block!]
+```
+
+=== Update ===
+
+Updates external and internal states (normally after read/write).
+
+```rebol
+port [port!]
+```
+
+=== Write ===
+
+Writes to a file, URL, or port - auto-converts text strings.
+
+```rebol
+destination [port! file! url! block!]
+data [binary! string! block!] "Data to write (non-binary converts to UTF-8)"
+/part "Partial write a given number of units"
+length [number!]
+/seek "Write at a specific position"
+index [number!]
+/append "Write data at end of file"
+/allow "Specifies protection attributes"
+access [block!]
+/lines "Write each value in a block as a separate line"
+```
+
+== Navigation API ==
+
+
+
+
+=== At ===
+
+Returns the series at the specified index.
+
+```rebol
+series [series! gob! port!]
+index [number! logic! pair!]
+```
+
+=== Back ===
+
+Returns the series at its previous position.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Head ===
+
+Returns the series at its beginning.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Head? ===
+
+Returns TRUE if a series is at its beginning.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Index? ===
+
+Returns the current position (index) of the series.
+
+```rebol
+series [series! gob! port! none!]
+/xy "Returns index as an XY pair offset"
+```
+
+=== Length? ===
+
+Returns the length (from the current position for series.)
+
+```rebol
+series [series! port! map! tuple! bitset! object! gob! struct! any-word! none!]
+```
+
+=== Next ===
+
+Returns the series at its next position.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Past? ===
+
+Returns TRUE if series is past its end.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Skip ===
+
+Returns the series forward or backward from the current position.
+
+```rebol
+series [series! gob! port!]
+offset [number! logic! pair!]
+```
+
+=== Tail ===
+
+Returns the series just past its end.
+
+```rebol
+series [series! gob! port!]
+```
+
+=== Tail? ===
+
+Returns TRUE if series is at or past its end; or empty for other types.
+
+```rebol
+series [series! gob! port! bitset! map!]
+```
+
+== Content API ==
+
+=== Append ===
 
 Inserts element(s) at tail; for series, returns head.
 
@@ -18,24 +232,7 @@ length [number! series! pair!]
 count [number! pair!]
 ```
 
-== At ==
-
-Returns the series at the specified index.
-
-```rebol
-series [series! gob! port!]
-index [number! logic! pair!]
-```
-
-== Back ==
-
-Returns the series at its previous position.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Change ==
+=== Change ===
 
 Replaces element(s); returns just past the change.
 
@@ -49,7 +246,7 @@ length [number! series! pair!]
 count [number! pair!]
 ```
 
-== Clear ==
+=== Clear ===
 
 Removes elements from current position to tail; returns at new tail.
 
@@ -57,15 +254,7 @@ Removes elements from current position to tail; returns at new tail.
 series [series! port! map! gob! bitset! none!] "At position (modified)"
 ```
 
-== Close ==
-
-Closes a port.
-
-```rebol
-port [port!]
-```
-
-== Copy ==
+=== Copy ===
 
 Copies a series, object, or other value.
 
@@ -78,23 +267,7 @@ length [number! series! pair!]
 kinds [typeset! datatype!]
 ```
 
-== Create ==
-
-Send port a create request.
-
-```rebol
-port [port! file! url! block!]
-```
-
-== Delete ==
-
-Send port a delete request.
-
-```rebol
-port [port! file! url! block!]
-```
-
-== Find ==
+=== Find ===
 
 Searches for a value; for series returns where found, else none.
 
@@ -116,32 +289,7 @@ size [integer!]
 /match {Performs comparison and returns the tail of the match}
 ```
 
-== Head ==
-
-Returns the series at its beginning.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Head? ==
-
-Returns TRUE if a series is at its beginning.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Index? ==
-
-Returns the current position (index) of the series.
-
-```rebol
-series [series! gob! port! none!]
-/xy "Returns index as an XY pair offset"
-```
-
-== Insert ==
+=== Insert ===
 
 Inserts element(s); for series, returns just past the insert.
 
@@ -155,63 +303,7 @@ length [number! series! pair!]
 count [number! pair!]
 ```
 
-== Length? ==
-
-Returns the length (from the current position for series.)
-
-```rebol
-series [series! port! map! tuple! bitset! object! gob! struct! any-word! none!]
-```
-
-== Modify ==
-
-Change mode or control for port or file.
-
-```rebol
-target [port! file!]
-field [word! none!]
-value
-```
-
-== Next ==
-
-Returns the series at its next position.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Open ==
-
-Opens a port; makes a new port from a specification if necessary.
-
-```rebol
-spec [port! file! url! block!]
-/new {Create new file - if it exists, reset it (truncate)}
-/read "Open for read access"
-/write "Open for write access"
-/seek "Optimize for random access"
-/allow "Specifies protection attributes"
-access [block!]
-```
-
-== Open? ==
-
-Returns TRUE if port is open.
-
-```rebol
-port [port!]
-```
-
-== Past? ==
-
-Returns TRUE if series is past its end.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Pick ==
+=== Pick ===
 
 Returns the value at the specified position.
 
@@ -220,7 +312,7 @@ aggregate [series! map! gob! pair! date! time! tuple! bitset! port!]
 index {Index offset, symbol, or other value to use as index}
 ```
 
-== Poke ==
+=== Poke ===
 
 Replaces an element at a given position.
 
@@ -230,31 +322,7 @@ index {Index offset, symbol, or other value to use as index}
 value [any-type!] "The new value (returned)"
 ```
 
-== Query ==
-
-Returns information about a port, file, or URL.
-
-```rebol
-target [port! file! url! block!]
-/mode "Get mode information"
-field [word! none!] "NONE will return valid modes for port type"
-```
-
-== Read ==
-
-Read from a file, URL, or other port.
-
-```rebol
-source [port! file! url! block!]
-/part {Partial read a given number of units (source relative)}
-length [number!]
-/seek "Read from a specific position (source relative)"
-index [number!]
-/string {Convert UTF and line terminators to standard text string}
-/lines "Convert to block of strings (implies /string)"
-```
-
-== Remove ==
+=== Remove ===
 
 Removes element(s); returns same position.
 
@@ -264,16 +332,7 @@ series [series! gob! port! bitset! none!] "At position (modified)"
 length [number! series! pair! char!]
 ```
 
-== Rename ==
-
-Rename a file.
-
-```rebol
-from [port! file! url! block!]
-to [port! file! url! block!]
-```
-
-== Select ==
+=== Select ===
 
 Searches for a value; returns the value that follows, else none.
 
@@ -293,32 +352,7 @@ size [integer!]
 /reverse "Backwards from the current position"
 ```
 
-== Skip ==
-
-Returns the series forward or backward from the current position.
-
-```rebol
-series [series! gob! port!]
-offset [number! logic! pair!]
-```
-
-== Tail ==
-
-Returns the series just past its end.
-
-```rebol
-series [series! gob! port!]
-```
-
-== Tail? ==
-
-Returns TRUE if series is at or past its end; or empty for other types.
-
-```rebol
-series [series! gob! port! bitset! map!]
-```
-
-== Take ==
+=== Take ===
 
 Removes and returns one or more elements.
 
@@ -328,29 +362,4 @@ series [series! port! gob! none!] "At position (modified)"
 length [number! series! pair!]
 /deep "Also copies series values within the block"
 /last "Take it from the tail end"
-```
-
-== Update ==
-
-Updates external and internal states (normally after read/write).
-
-```rebol
-port [port!]
-```
-
-== Write ==
-
-Writes to a file, URL, or port - auto-converts text strings.
-
-```rebol
-destination [port! file! url! block!]
-data [binary! string! block!] "Data to write (non-binary converts to UTF-8)"
-/part "Partial write a given number of units"
-length [number!]
-/seek "Write at a specific position"
-index [number!]
-/append "Write data at end of file"
-/allow "Specifies protection attributes"
-access [block!]
-/lines "Write each value in a block as a separate line"
 ```
