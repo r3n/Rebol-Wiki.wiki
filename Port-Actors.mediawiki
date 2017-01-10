@@ -54,14 +54,6 @@ spec [port! file! url! block!]
 access [block!]
 ```
 
-=== Open? ===
-
-Returns TRUE if port is open.
-
-```rebol
-port [port!]
-```
-
 === Query ===
 
 Returns information about a port, file, or URL.
@@ -95,14 +87,6 @@ from [port! file! url! block!]
 to [port! file! url! block!]
 ```
 
-=== Update ===
-
-Updates external and internal states (normally after read/write).
-
-```rebol
-port [port!]
-```
-
 === Write ===
 
 Writes to a file, URL, or port - auto-converts text strings.
@@ -120,10 +104,25 @@ access [block!]
 /lines "Write each value in a block as a separate line"
 ```
 
+== State API ==
+
+=== Open? ===
+
+Returns TRUE if port is open.
+
+```rebol
+port [port!]
+```
+
+=== Update ===
+
+Updates external and internal states (normally after read/write).
+
+```rebol
+port [port!]
+```
+
 == Navigation API ==
-
-
-
 
 === At ===
 
