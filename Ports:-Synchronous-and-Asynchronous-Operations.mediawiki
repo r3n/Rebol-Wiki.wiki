@@ -1,13 +1,15 @@
-==Controlling Factors==
+
+= Controlling Factors =
 
 When a port action is requested, it can be processed in a blocking (synchronous) or non-blocking (asynchronous) fashion depending on a few factors:
 
-#'''What is the default mode for the scheme of the port.''' For example, in 3.0 the file I/O scheme always blocks. The file scheme has no other choice. Async IO is not allowed.
-#'''How the port is used.''' There are two modes: single request and multi-request. The single request mode is provided as a programming shortcut, so the port will always block. Multi-requests can be blocking or unblocking, depending on the factors listed here.
-#'''How the port is initialized.''' For a port to operate non-blocking, an AWAKE handler function must be provided to process the callback events.
-#'''The port action that is called.''' For example, MAKE and QUERY are synchronous, but READ and WRITE can be asynchronous.
+# '''What is the default mode for the scheme of the port.''' For example, in 3.0 the file I/O scheme always blocks. The file scheme has no other choice. Async IO is not allowed.
 
-==Examples==
+# '''How the port is used.''' There are two modes: single request and multi-request. The single request mode is provided as a programming shortcut, so the port will always block. Multi-requests can be blocking or unblocking, depending on the factors listed here.
+
+# '''How the port is initialized.''' For a port to operate non-blocking, an AWAKE handler function must be provided to process the callback events.
+
+# '''The port action that is called.''' For example, MAKE and QUERY are synchronous, but READ and WRITE can be asynchronous.
 
 Three of the above differences can be shown here with HTTP.
 
@@ -56,7 +58,7 @@ wait port
 
 The AWAKE handler provides the requests and process the responses.
 
-==Waiting on a Port==
+= Waiting on a Port =
 
 When non-blocking (async) mode is used, a program synchronize with the port by using the WAIT function. The WAIT will block until the port's AWAKE handler returns a TRUE result.
 
