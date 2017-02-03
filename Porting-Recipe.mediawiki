@@ -1,6 +1,6 @@
 {{Cookbook|title=Porting R3 to another OS|author=Unknown|level=3|category=System}}
 
-==Startup==
+= Startup =
 
 This is what's happening at startup, when a user run a Rebol exe:
 
@@ -8,11 +8,11 @@ This is what's happening at startup, when a user run a Rebol exe:
 *exe calls R3 core init functions.
 *exe passes to R3 a table of callback functions in its OS-dependent layer
 
-==OS Callbacks==
+= OS Callbacks =
 
 The file src/include/host-lib.h show the list of OS dependent callback functions.
 
-<pre>
+```h
 extern void *OS_Make(size_t size);    // host-lib.c
 extern void OS_Free(void *mem);    // host-lib.c
 extern void OS_Exit(int code);    // host-lib.c
@@ -56,319 +56,319 @@ extern REBINT OS_Gob_To_Image(REBSER *image, REBGOB *gob);    // host-window.c
 extern REBINT OS_Draw_Image(REBSER *image, REBSER *block);    // host-window.c
 extern REBINT OS_Effect_Image(REBSER *image, REBSER *block);    // host-window.c
 extern void OS_Cursor_Image(REBINT n, REBSER *image);    // host-window.c
-</pre>
+```
 
-===POSIX===
+== POSIX ==
 
 The following are OS callback functions, that are ok within the POSIX standard, meaning they are easy to port to an OS, that apply to the POSIX standard.
 
-====Make====
+=== Make ===
 
 Allocate memory of given size.
 
-====Free====
+=== Free ===
 
 Free memory allocated in this OS environment. (See OS_Make)
 
-====Exit====
+=== Exit ===
 
 Called in cases where Rebol needs to quit immediately without returning from the main() function.
 
-====Crash====
+=== Crash ===
 
 Tell user that Rebol has crashed. This function must use the most obvious and reliable method of displaying the crash message.
 
-====Form_Error====
+=== Form_Error ===
 
 Translate OS error into a string.
 
-====Get_Boot_Path====
+=== Get_Boot_Path ===
 
 Used to determine the program file path for Rebol. This is the path stored in system->options->boot and it is used for finding default boot files.
 
-====Get_Locale====
+=== Get_Locale ===
 
 Used to obtain locale information from the system.
 
-====Get_Env====
+=== Get_Env ===
 
 Get a value from the environment.
 
-====Set_Env====
+=== Set_Env ===
 
 Set a value to the environment.
 
-====Get_Time====
+=== Get_Time ===
 
 Get the current system date and time.
 
-====Delta_Time====
+=== Delta_Time ===
 
 Return the number of milliseconds since last called.
 
-====To_Rebol_Path====
+=== To_Rebol_Path ===
 
 Convert local filename to a Rebol filename.
 
-====To_Local_Path====
+=== To_Local_Path ===
 
 Convert Rebol filename to a local filename.
 
-====Get_Current_Dir====
+=== Get_Current_Dir ===
 
 Return the current directory path as a string.
 
-====Set_Current_Dir====
+=== Set_Current_Dir ===
 
 Set the current directory to local path.
 
-====File_Time====
+=== File_Time ===
 
 Convert file.time to Rebol date/time format.
 
-====Open_Library====
+=== Open_Library ===
 
 Load a DLL library and return the handle to it.
 
-====Close_Library====
+=== Close_Library ===
 
 Free a DLL library opened earlier.
 
-====Find_Function====
+=== Find_Function ===
 
 Get a DLL function address from its string name.
 
-====Create_Thread====
+=== Create_Thread ===
 
 Creates a new thread for a Rebol task datatype.
 
-====Delete_Thread====
+=== Delete_Thread ===
 
 Can be called by a Rebol task to terminate its thread.
 
-====Task_Ready====
+=== Task_Ready ===
 
 Used for new task startup to resume the thread that launched the new task.
 
-====Create_Process====
+=== Create_Process ===
 
-====Browse====
+=== Browse ===
 
-====Request_File====
+=== Request_File ===
 
-===OS Independent===
+== OS Independent ==
 
 OS independent callback functions:
 
-====Call_Device====
+=== Call_Device ===
 
 Shortcut for non-request calls to device.
 
-====Do_Device====
+=== Do_Device ===
 
 Tell a device to perform a command.
 
-====Make_Devreq====
+=== Make_Devreq ===
 
-====Abort_Device====
+=== Abort_Device ===
 
 Ask device to abort prior request.
 
-====Poll_Devices====
+=== Poll_Devices ===
 
 Poll devices for activity.
 
-====Wait====
+=== Wait ===
 
 Check if devices need attention, and if not, then wait.
 
-===Windowing Interface===
+== Windowing Interface ==
 
-====Init_Graphics====
+=== Init_Graphics ===
 
 Initialize graphics subsystem. Store Gob_Root.
 
-====GUI_Metrics====
+=== GUI_Metrics ===
 
 Provide info about the hosting GUI.
 
-====Show_Gob====
+=== Show_Gob ===
 
 Can be called with NONE (0), Gob_Root (All), or a specific gob to open, close, or refresh.
 
-====Map_Gob====
+=== Map_Gob ===
 
 Map GOB and offset to inner or outer GOB and offset.
 
-====Size_Text====
+=== Size_Text ===
 
 Return the area size of the text.
 
-====Offset_To_Caret====
+=== Offset_To_Caret ===
 
 Return the element and position for a given offset pair.
 
-====Caret_To_Offset====
+=== Caret_To_Offset ===
 
 Return the offset pair for a given element and position.
 
-====Gob_To_Image====
+=== Gob_To_Image ===
 
 Render gob into an image.
 
-====Draw_Image====
+=== Draw_Image ===
 
 Render DRAW dialect into an image.
 
-====Effect_Image====
+=== Effect_Image ===
 
 Render EFFECT dialect into an image.
 
-====Cursor_Image====
+=== Cursor_Image ===
 
 (Set the cursor image.)
 
-==Devices==
+= Devices =
 
-===System===
+== System ==
 
-===StdIO===
+== StdIO ==
 
-===Console===
+== Console ==
 
-===File===
+== File ==
 
-===Event===
+== Event ==
 
-===Net===
+== Net ==
 
-===DNS===
+== DNS ==
 
-===Clipboard===
+== Clipboard ==
 
-==Directory Tree==
+= Directory Tree =
 
-===make/===
+== make/ ==
 
 Makefiles, dll defs, dll lib files
 
-====agg/====
+=== agg/ ===
 
 Anti-Grain Geometry
 
-====lib/====
+=== lib/ ===
 
-====osx/====
+=== osx/ ===
 
 Apple OS X
 
-=====objs/=====
+==== objs/ ====
 
 Object files (.o)
 
-====rebhost/====
+=== rebhost/ ===
 
-===src/===
+== src/ ==
 
 Source files, includes, lib sources
 
-====boot/====
+=== boot/ ===
 
-====include/====
+=== include/ ===
 
 Include files
 
-====lib/====
+=== lib/ ===
 
 Library source files
 
-=====agg/=====
+==== agg/ ====
 
 Anti-Grain Geometry
 
-=====compositor/=====
+==== compositor/ ====
 
-====mezz/====
+=== mezz/ ===
 
 Rebol mezzanines
 
-====os/====
+=== os/ ===
 
 OS dependent source files
 
-=====posix/=====
+==== posix/ ====
 
 Source files applying to the POSIX standard
 
-=====temp/=====
+==== temp/ ====
 
-=====win32/=====
+==== win32/ ====
 
-====tools/====
+=== tools/ ===
 
 Tools to be used in the building process
 (Rebol scripts)
 
-==make==
+= make =
 
 Ways to call make:
 
-===build===
+== build ==
 
 Builds R3.
 
-<pre>
+```
 make build
-</pre>
+```
 
-===rebuild===
+== rebuild ==
 
 Creates necessary Rebol script(s) and builds R3.
 
-<pre>
+```
 make rebuild
-</pre>
+```
 
-===clean===
+== clean ==
 
 Removes object files and rebuild.
 
-<pre>
+```
 make clean
-</pre>
+```
 
-===prep===
+== prep ==
 
 Prepare building process by creating necessary Rebol script(s).
 
-<pre>
+```
 make prep
-</pre>
+```
 
-===make===
+== make ==
 
 Creates the makefile and perform a clean build.
 
-<pre>
+```
 make make
-</pre>
+```
 
-===all===
+== all ==
 
 Cleans object files directory, copies dll and builds R3.
 
-<pre>
+```
 make all
-</pre>
+```
 
-===getlib===
+== getlib ==
 
 Copies dll.
 
-<pre>
+```
 make getlib
-</pre>
+```
 
-==Cookbook References==
+= Cookbook References =
 
 {{:Cookbook References}}
