@@ -74,19 +74,12 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 <table width=100%><tr><td valign=top width=50%>
 
 * [[Time and Date Stamps]]
-
 * [[Computing Time Differences]]
-
 * [[Last Modified Date/Time (Within a Rebol Script)]]
-
 </td><td valign=top>
-
 * [[Calculate the age of a person]]
-
 * [[A Different Time(r)]]
-
 * [[Unix Date Format Converter]]
-
 </td></tr></table>
 
 
