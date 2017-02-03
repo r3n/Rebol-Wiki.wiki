@@ -1,5 +1,4 @@
 {{Cookbook|title=Cookbook List|author=DocBase Crew|level=1|category=Reference}}
-
 List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http://www.rebol.net/cookbook/]. Please add your own ideas!
 
 = List of Cookbooks =
@@ -7,63 +6,63 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 == Audio Cookbook ==
 
-* Playing a sound
+* [[Playing a sound]]
 
-* Adjusting volume
+* [[Adjusting volume]]
 
-* Scrubbing in a sound file
+* [[Scrubbing in a sound file]]
 
-* Displaying a sound waveform
+* [[Displaying a sound waveform]]
 
-* FFT analyzer
+* [[FFT analyzer]]
 
 
 == Console Cookbook ==
 
-* Using a serial console on headless R3 host.
+* [[Using a serial console on headless R3 host.]]
 
-* Write console output to disk
+* [[Write console output to disk]]
 
-* Knowing the user.r file
+* [[Knowing the user.r file]]
 
-* Getting Raw Keyboard Characters in the Console
+* [[Getting Raw Keyboard Characters in the Console]]
 
 
 == Data Processing Cookbook ==
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Convert Text File Formats (Line Terminators)
+* [[Convert Text File Formats (Line Terminators)]]
 
-* Search a File
+* [[Search a File]]
 
-* Replace Text in a File
+* [[Replace Text in a File]]
 
-* Create HTML Code
+* [[Create HTML Code]]
 
-* A Micro Database
+* [[A Micro Database]]
 
-* Creating Text with Form, Mold, Join, etc.
+* [[Creating Text with Form, Mold, Join, etc.]]
 
-* Circular Series of Values
+* [[Circular Series of Values]]
 
-* Reading Delimited Text Files (Like CSV)
+* [[Reading Delimited Text Files (Like CSV)]]
 
 </td><td valign=top>
 
-* Lowercase Clipboard
+* [[Lowercase Clipboard]]
 
-* HTML Thumbnail Photo Directory Maker
+* [[HTML Thumbnail Photo Directory Maker]]
 
-* Tiny HTML to Text Converter
+* [[Tiny HTML to Text Converter]]
 
-* Rebol Parser in 10 Lines (plus Pretty Printer)
+* [[Rebol Parser in 10 Lines (plus Pretty Printer)]]
 
-* One Line Network Port Checker
+* [[One Line Network Port Checker]]
 
-* DNS and Reverse DNS Lookup
+* [[DNS and Reverse DNS Lookup]]
 
-* Simple TCP Port-Forwarder
+* [[Simple TCP Port-Forwarder]]
 
 * [[How to feed DECOMPRESS with correctly compressed data]]
 
@@ -74,34 +73,34 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Time and Date Stamps
+* [[Time and Date Stamps]]
 
-* Computing Time Differences
+* [[Computing Time Differences]]
 
-* Last Modified Date/Time (Within a Rebol Script)
+* [[Last Modified Date/Time (Within a Rebol Script)]]
 
 </td><td valign=top>
 
-* Calculate the age of a person
+* [[Calculate the age of a person]]
 
-* A Different Time(r)
+* [[A Different Time(r)]]
 
-* Unix Date Format Converter
+* [[Unix Date Format Converter]]
 
 </td></tr></table>
 
 
 == Debugging Cookbook ==
 
-* Use TRACE properly
+* [[Use TRACE properly]]
 
-* PROBE, ??
+* [[PROBE, ??]]
 
-* Good debugging techniques
+* [[Good debugging techniques]]
 
-* Simple Unit Test Tool
+* [[Simple Unit Test Tool]]
 
-* Stepping through a script
+* [[Stepping through a script]]
 
 
 == Documentation Cookbook ==
@@ -113,37 +112,37 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 == Embedded Cookbook ==
 
-* Restricting memory usage in your scripts
+* [[Restricting memory usage in your scripts]]
 
 
 == Error Handling Cookbook ==
 
-* Trapping Errors
+* [[Trapping Errors]]
 
-* Create Errors
+* [[Create Errors]]
 
-* Create user friendly error requesters
+* [[Create user friendly error requesters]]
 
 
 == File Management Cookbook ==
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Get a Directory File List
+* [[Get a Directory File List]]
 
-* Copy all Files in a Directory
+* [[Copy all Files in a Directory]]
 
-* Match File Extensions
+* [[Match File Extensions]]
 
-* Writing a Program File (Executable)
+* [[Writing a Program File (Executable)]]
 
 </td><td valign=top>
 
-* Retrieve Specific Lines from a File
+* [[Retrieve Specific Lines from a File]]
 
-* Writing a Log File
+* [[Writing a Log File]]
 
-* Search a huge file
+* [[Search a huge file]]
 
 </td></tr></table>
 
@@ -152,47 +151,47 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Fetch Web Pages (Web HTTP Files)
+* [[Fetch Web Pages (Web HTTP Files)]]
 
-* Write a Protocol
+* [[Write a Protocol]]
 
 * [[TCP Port Examples]]
 
-* Two Simple Scripts Talking Over TCP
+* [[Two Simple Scripts Talking Over TCP]]
 
-* Uploading a File with HTTP (Post)
+* [[Uploading a File with HTTP (Post)]]
 
-* Automated FTP Script
+* [[Automated FTP Script]]
 
-* Creating a Server Port
+* [[Creating a Server Port]]
 
-* Simple Web Site Monitor
+* [[Simple Web Site Monitor]]
 
-* Multiple Web Site Monitor with Email Alerts
+* [[Multiple Web Site Monitor with Email Alerts]]
 
-* Fetch All IP Addresses
+* [[Fetch All IP Addresses]]
 
-* Using HTTP Cookies
+* [[Using HTTP Cookies]]
 
 </td><td valign=top>
 
-* Tiny Web Server
+* [[Tiny Web Server]]
 
-* Send Binary (Image) Using a TCP Socket
+* [[Send Binary (Image) Using a TCP Socket]]
 
-* Raw HTTP Web Requests
+* [[Raw HTTP Web Requests]]
 
-* Graphical Internet and Website Server Monitor
+* [[Graphical Internet and Website Server Monitor]]
 
-* Telnet protocol
+* [[Telnet protocol]]
 
-* Streaming data
+* [[Streaming data]]
 
-* Simple Stock Ticker
+* [[Simple Stock Ticker]]
 
-* Get Dictionary Entry
+* [[Get Dictionary Entry]]
 
-* Google Search
+* [[Google Search]]
 
 * [[TCP Port Details]]
 
@@ -216,107 +215,107 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 * [[Rebcode Overview]]
 
-* Rebol To Rebcode Conversion
+* [[Rebol To Rebcode Conversion]]
 
-* Using Rebcode To Generate Bitmaps
+* [[Using Rebcode To Generate Bitmaps]]
 
 </td><td valign=top>
 
-* Optimizing Rebcode
+* [[Optimizing Rebcode]]
 
-* Mandelbrot Generator
+* [[Mandelbrot Generator]]
 
 </td></tr></table>
 
 
 == Low-Level Graphics Cookbook ==
 
-* Using DRAW to create math graphs
+* [[Using DRAW to create math graphs]]
 
-* Using DRAW to create 3D vector graphics
+* [[Using DRAW to create 3D vector graphics]]
 
-* Simple Animation with View/Draw
+* [[Simple Animation with View/Draw]]
 
 
 == VID Cookbook ==
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Create a dynamic user interface
+* [[Create a dynamic user interface]]
 
-* Write a style
+* [[Write a style]]
 
-* Simple Text Form Window
+* [[Simple Text Form Window]]
 
-* Open Two Windows
+* [[Open Two Windows]]
 
-* Changing Text Font Attributes
+* [[Changing Text Font Attributes]]
 
-* Get and Set Text Fields
+* [[Get and Set Text Fields]]
 
 </td><td valign=top>
 
-* Adding a Scrollbar to Text
+* [[Adding a Scrollbar to Text]]
 
-* Getting A Text List Value
+* [[Getting A Text List Value]]
 
-* Scrolling an Image
+* [[Scrolling an Image]]
 
-* Scrolling a GUI Panel
+* [[Scrolling a GUI Panel]]
 
-* Progress Bar
+* [[Progress Bar]]
 
-* Mouse Move Events - Raw Over and Hover Events
+* [[Mouse Move Events - Raw Over and Hover Events]]
 
 </td></tr></table>
 
 
 == OpenGL Cookbook ==
 
-* Creating a First Person View
+* [[Creating a First Person View]]
 
 
 == Security Cookbook ==
 
-* Strong Authentication Method
+* [[Strong Authentication Method]]
 
-* Cloaking (Encrypting) Strings
+* [[Cloaking (Encrypting) Strings]]
 
-* RSA Key Encryption over TCP
+* [[RSA Key Encryption over TCP]]
 
 
 == Scripting Cookbook ==
 
-* Running scripts from OS console (not Rebol console)
+* [[Running scripts from OS console (not Rebol console)]]
 
-* Running scripts from the Gnome desktop
+* [[Running scripts from the Gnome desktop]]
 
-* Storing Image Files in a Script (Embedded Images)
+* [[Storing Image Files in a Script (Embedded Images)]]
 
-* Rebol Scripts Embedded Within Web Pages
+* [[Rebol Scripts Embedded Within Web Pages]]
 
-* Good Rebol script headers
+* [[Good Rebol script headers]]
 
 * [[INCLUDE documentation]]
 
 
 == Plugin Cookbook ==
 
-* Embed a script in a webpage
+* [[Embed a script in a webpage]]
 
-* Use Plugin to navigate the DOM
+* [[Use Plugin to navigate the DOM]]
 
 
 == Modules Cookbook ==
 
-* Creating a Module
+* [[Creating a Module]]
 
 
 == Tasking Cookbook ==
 
-* Do's and Don'ts in tasking
+* [[Do's and Don'ts in tasking]]
 
-* Sending a Message to a Task
+* [[Sending a Message to a Task]]
 
 
 == Rebol Internals Cookbook ==
@@ -326,87 +325,87 @@ List of potential Rebol 3 Cookbooks. Most are taken from the R2 cookbook [http:/
 
 == Rebol Language Cookbook ==
 
-* Increment / Decrement a word value
+* [[Increment / Decrement a word value]]
 
-* Passing Single Values and Blocks to Functions
+* [[Passing Single Values and Blocks to Functions]]
 
-* CASE
+* [[CASE]]
 
-* Exploring the SYSTEM object
+* [[Exploring the SYSTEM object]]
 
-* Creating a new datatype
+* [[Creating a new datatype]]
 
 * [[R2 vs. R3 Contexts]]
 
 
 == Numbers and Math Cookbook ==
 
-* Explaining Math Precision
+* [[Explaining Math Precision]]
 
-* Using the money! datatype
+* [[Using the money! datatype]]
 
 
 == Mediatypes Cookbook ==
 
-* Creating a mediatype
+* [[Creating a mediatype]]
 
 
 == System Cookbook ==
 
 * [[Porting Recipe|Porting R3 to another OS]]
 
-* Making a device driver
+* [[Making a device driver]]
 
-* The Rebol boot process
+* [[The Rebol boot process]]
 
 
 == Windows Cookbook ==
 
-* Reading Windows Shortcuts
+* [[Reading Windows Shortcuts]]
 
-* Placing windows on multiple screens
+* [[Placing windows on multiple screens]]
 
-* Vista compatibility
+* [[Vista compatibility]]
 
-* Windows 95/98 compatibility
+* [[Windows 95/98 compatibility]]
 
-* Reading NTFS timestamps
+* [[Reading NTFS timestamps]]
 
-* Using Network Drives
+* [[Using Network Drives]]
 
-* Creating icons for encapsulated R3 scripts
+* [[Creating icons for encapsulated R3 scripts]]
 
 
 == MacOSX Cookbook ==
 
 <table width=100%><tr><td valign=top width=50%>
 
-* Using the menubar in your Rebol apps
+* [[Using the menubar in your Rebol apps]]
 
-* Using LaunchD to make an R3 script into a daemon
+* [[Using LaunchD to make an R3 script into a daemon]]
 
-* Understanding Application Packages
+* [[Understanding Application Packages]]
 
-* Sending files to Trash properly
+* [[Sending files to Trash properly]]
 
 </td><td valign=top>
 
-* MacOSX Panther Compatibility
+* [[MacOSX Panther Compatibility]]
 
-* MacOSX Tiger Compatibility
+* [[MacOSX Tiger Compatibility]]
 
-* MacOSX Leopard Compatibility
+* [[MacOSX Leopard Compatibility]]
 
 </td></tr></table>
 
 
 == Linux Cookbook ==
 
-* Start an R3 script as a daemon under Debian
+* [[Start an R3 script as a daemon under Debian]]
 
-* Making an RPM package from an R3 script
+* [[Making an RPM package from an R3 script]]
 
-* Making an APT package from an R3 script
+* [[Making an APT package from an R3 script]]
 
 
 == R2 vs. R3 Cookbook ==
