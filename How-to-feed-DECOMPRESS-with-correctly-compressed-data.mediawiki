@@ -13,7 +13,7 @@ zlib-decompress: func [
 ][
     decompress head insert tail zlibData third make struct! [value [integer!]] reduce [length]
 ]
-</pre>
+```
 
 = Cookbook References =
 
