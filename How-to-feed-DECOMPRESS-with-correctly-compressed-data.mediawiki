@@ -6,7 +6,7 @@ If you are feeding it data from an external compressor, write something about th
 
 It looks that Rebol can decompress any ZLIB data. It just requires to append known length of uncompressed data in binary little-endian representation. 
 
-<pre>
+```rebol
 zlib-decompress: func [
     zlibData [binary!]
     length [integer!] "known uncompressed zlib data length"
@@ -15,6 +15,6 @@ zlib-decompress: func [
 ]
 </pre>
 
-==Cookbook References==
+= Cookbook References =
 
 {{:Cookbook References}}
