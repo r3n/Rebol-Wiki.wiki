@@ -1,30 +1,30 @@
 This is a temporary document for exploring the problem of waiting within an awake (from another wait).
 
-==GUI Uses WAIT==
+= GUI Uses WAIT =
 
 The [[Event_System#WAIT_function | WAIT function]] is used to wait for events.
 
 When the GUI is running, events are being processed. This happens when the VIEW function or the user script calls the DO-EVENTS function, which is defined as:
 
-<pre>
+```rebol
 wait system/view/event-port
-</pre>
+```
 
 In other words, the main program stops at this code, and lets events drive the system, processed by the various event handlers which perform the GUI functions.
 
-==Recursion (Nesting) Situation==
+= Recursion (Nesting) Situation =
 
 However, what happens when a function called within the GUI must wait? For example, if a button is used to READ a web page and then show it, what happens?
 
 Let's take this example:
 
-<pre>
+```rebol
 view [
     button "Read" do [set-face sf read http://www.rebol.com]
     sf: area
     button "Quit" quit
 ]
-</pre>
+```
 
 This code is somewhat problematic. The reason is:
 
@@ -33,30 +33,30 @@ This code is somewhat problematic. The reason is:
 
 These are opposing requirements, because we cannot satisfy both at the same time.
 
-==Solution for Requestors==
+= Solution for Requestors =
 
 Of course, we have this problem within the GUI itself, but use a simple method to solve it.
 
 Consider this code:
 
-<pre>
+```rebol
 view [
     button "Ask" do [alert "You have been asked."]
     button "Quit" quit
 ]
-</pre>
+```
 
 When the Ask button is clicked, the alert window will open, but ''it is a modal window and events to other GUI windows will be ignored''.
 
 The problem is solved by "going modal" for the duration of the alert window. Events to the main window cannot occur.
 
-==The Problem with READ==
+= The Problem with READ =
 
 However, this is not the case for the READ above, which internally operates asynchronously and will call the WAIT function itself, to wait for the network to respond.
 
 We can represent it this way:
 
-<pre>
+```rebol
 WAIT for GUI
    [awake on GUI event for button]
    WAIT for HTTP
@@ -65,13 +65,13 @@ WAIT for GUI
    WAKE makes WAIT return
    [next GUI event]
    ...
-</pre>
+```
 
 The second WAIT is occurring during the first WAIT.
 
 But, depending on the network and servers, the WAIT in HTTP can take a few seconds. If the user clicks on the "Read" button a few times for HTTP finishes, this will happen:
 
-<pre>
+```rebol
 WAIT for GUI
    [awake on button]
    WAIT for HTTP
@@ -80,7 +80,7 @@ WAIT for GUI
            [awake on button]
            WAIT for HTTP
                [awake on ...]
-</pre>
+```
 
 So, the code is now nested within three WAITs.
 
@@ -89,7 +89,7 @@ In order for this to actually work, two basic requirements would need to be prop
 #'''All code and data would need to be re-entrant.''' For example, the GUI style code that implements the button click processing, etc. Although for the functional code, this is normally true, there are exceptions because faces use objects to hold their state, which is a problem.
 #'''Events would need some way to force WAIT to awake''', even on ports it's not waiting on. However, that's a violation of the design rules for WAIT, so we cannot allow that.
 
-==Can Multitasking Fix It?==
+= Can Multitasking Fix It? =
 
 One of the first things programmers like to do is ask if a problem like this would be fixed by using multitasking.
 
@@ -99,7 +99,7 @@ It should be noted that this issue is in general is a common problem in GUI's be
 
 I believe it is the reason why even to this day (2008) your web browser GUI will sometimes hang, and you must abort the task to clear it.
 
-==Reexamining Requirements==
+= Reexamining Requirements =
 
 When forced with a situation like this, it's good to examine our requirements again.
 
@@ -110,7 +110,7 @@ The first case is like the use of modal requestors, such as the alert shown abov
 
 This second case is more like a general event handler loop, as often used in programming environments.
 
-==Another Case: Timers==
+= Another Case: Timers =
 
 Here's another case of WAIT in WAIT to think about.
 
@@ -118,20 +118,20 @@ Some buttons periodically repeat. For example, clicking in the bar or the arrow 
 
 Often a programmer would be tempted to write code such as:
 
-<pre>
+```rebol
 arrow-button do [
     while [button-down][
         bump knob
         wait .1
     ]        
 ]
-</pre>
+```
 
 To the user, this code seems to work ok because the mouse is sitting in a single spot and with buttons in a single state (holding the button down).
 
 But, consider what may really be going on:
 
-<pre>
+```rebol
 WAIT for GUI
     [awake on arrow button down]
     WAIT .1
@@ -142,13 +142,13 @@ WAIT for GUI
         bump knob
     WAIT .1
         ...
-</pre>
+```
 
 So, this is another case where WAIT is nesting. It tends not to be a problem because the range of possible events is limited.
 
-==Possible Solution==
+= Possible Solution =
 
-===For Timers===
+== For Timers ==
 
 For things like timers, there is a possible solution that should work well and be fairly easy to implement.
 
@@ -158,7 +158,7 @@ This would be done by creating an object with whatever required state may be nee
 
 It could look something like this:
 
-<pre>
+```rebol
 my-event: make event! [
     type: 'custom
     window: window-gob (or none)
@@ -169,10 +169,10 @@ my-event: make event! [
     ]
 ]
 write event-port my-event
-</pre>
+```
 
 Then the event would be processed at a low level in the GUI event handler functions, calling the higher level style actors as needed. For example, in a scroller style, an on-repeat actor could be called.
 
-===For Async IO===
+== For Async IO ==
 
 For actions like READ from HTTP, perhaps a general solution would be to make the DO reactor  (and perhaps others) a modal action. That is, while DO is being processed, other events would be ignored, with perhaps a few special events such as quit being allowed.
