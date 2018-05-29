@@ -1,6 +1,6 @@
 DELECT stands for DEcode diaLECT. It is used to implement Rebol's internal dialects such as DRAW, EFFECT, rich TEXT, SECURE, and VID, but its function is available to all users.
 
-==Basics==
+= Basics =
 
 Unlike PARSE, DELECT handles unordered dialects (grammars) such as DRAW and VID. In such dialects the order of arguments is less important than their type, making them more human friendly because users don't need to remember the detailed order of arguments (only a rough order).
 
@@ -8,7 +8,7 @@ DELECT is implemented as a native function because an unordered parse can be com
 
 The basic function form of DELECT is:
 
-<pre>
+```
 USAGE:
     DELECT dialect input output
 
@@ -24,44 +24,44 @@ ARGUMENTS:
 REFINEMENTS:
     /in -- Search for var words in specific objects (contexts)
     where -- Block of objects to search (non objects ignored) (block!)
-</pre>
+```
 
-===Input Block===
+== Input Block ==
 
 The DELECT function parses an input block according to a specified dialect object. The resulting arguments are placed in the output block. The input block position is updated and returned as the result of DELECT. Note that words in the input block may be rebound (if they are keywords of the dialect).
 
-===Output Block===
+== Output Block ==
 
 The output block must be preallocated before passing it to DELECT. This is done to allow the user to more carefully manage memory during the parse. Keep in mind that if you reuse the output block, but you also want to store the results, you must COPY the block otherwise it will be changed.
 
 DELECT itself uses no memory, but it will expand the output block if necessary. So, it is not a problem if it is too short.
 
-===Return Value===
+== Return Value ==
 
 DELECT returns the continuation position for the next iteration of the parse. This is normally the position of the next command, otherwise it is a default (non command) or an error.
 
 DELECT will return NONE when there is nothing more to parse.
 
-===In-Context Words===
+== In-Context Words ==
 
 In order to help reduce the need to use paths in more complex environments, you can specify the lookup path for words. For example, a graphics system may have multiple layers of variables that are used for DRAW rendering.
 
 Example usage:
 
-<pre>
+```rebol
 c: context [data: 10]
 result: delect/in dialect [cmd data] output [c]
-</pre>
+```
 
 This line will look for the data word in the C context before looking elsewhere.
 
 If there are multiple contexts in the block, each is scanned until the word is found.
 
-==Example Usage==
+= Example Usage =
 
 Here is an example of using DELECT to handle a very simple dialect.
 
-<pre>
+```rebol
 dialect: context [
     default: [tuple!]
     single: [string!]
@@ -75,11 +75,11 @@ while [inp: delect dialect inp out] [
   ?? out
   ?? inp
 ]
-</pre>
+```
 
 The results will be:
 
-<pre>
+```rebol
 out: [default 1.2.3]
 inp: [single "test" double "test" 123]
 
@@ -88,15 +88,15 @@ inp: [double "test" 123]
 
 out: [double 123 "test"]
 inp: []
-</pre>
+```
 
 Of course, this is a very trivial case, but it gives you the idea.
 
-==Dialect Definition==
+= Dialect Definition =
 
 A DELECT dialect is defined as an object. Here is an example that shows various cases:
 
-<pre>
+```rebol
 dil: context [
 	default: [pair! binary!]
 	empty: []
@@ -113,7 +113,7 @@ dil: context [
 	ref: none
 	str: none
 ]
-</pre>
+```
 
 The words of the object define the keywords of the grammar. Words defined as blocks are commands. Words set to NONE are special keywords that can be used as flag words inside of commands).
 
@@ -127,148 +127,148 @@ Keywords that act as optional sections (like function refinements) are allowed a
 
 After the parse, the output block holds a series of values, one for each datatype specified. For example, if the command is:
 
-<pre>
+```rebol
 double: [integer! string!]
-</pre>
+```
 
 then its result will always be
 
-<pre>
+```rebol
 [double value1 value2]
-</pre>
+```
 
 even if no integer or string is provided (in which case NONE is the value).
 
 Here are examples of all combinations of arguments to double and what it returns:
 
-<pre>
+```rebol
 double => double none none
 double 1 => double 1 none
 double "abc" => double none "abc"
 double 1 "abc" => double 1 "abc"
 double "abc" 1 => double 1 "abc"
-</pre>
+```
 
-==Numeric Type Conversion==
+= Numeric Type Conversion =
 
 Note that integers and decimal values will satisfy each other's type. If a decimal is provided for an integer:
 
-<pre>
+```rebol
 double 1.2 => double 1 none
-</pre>
+```
 
 And, an integer can be used for a decimal. Keep that in mind.
 
-==NONE on Input==
+= NONE on Input =
 
 Note: During the parse, NONE values in the input stream will be ignored. This is allowed because NONE is the value returned for missing arguments. For example:
 
-<pre>
+```rebol
 double none => double none none
 double "abc" none => double none "abc"
 double none 1 => double 1 none
-</pre>
+```
 
 This is useful when preprocessing dialect input streams.
 
-==Variables, Paths, Parens==
+= Variables, Paths, Parens =
 
 Within the input stream, variables, paths, and parens are allowed:
 
-<pre>
+```rebol
 double n - where n is integer
 double obj/size - where size is integer in obj
 double (1 + 2)
-</pre>
+```
 
 Note that functional paths are not allowed and will cause an error.
 
-==Repeating Values==
+= Repeating Values =
 
 As noted above, a * will indicate when a value is repeated.
 
 For example:
 
-<pre>
+```rebol
 multi: [* pair!]
-</pre>
+```
 
 will accept and return:
 
-<pre>
+```rebol
 multi
 multi 1x2
 multi 1x2 3x4
 multi 1x2 3x4 5x6 ...
-</pre>
+```
 
 Any number of pairs can be provided.
 
 Currently, it is suggested to put the * types at the end of the block.  It is better to write:
 
-<pre>
+```rebol
 line: [tuple! * pair!]
-</pre>
+```
 
 rather than:
 
-<pre>
+```rebol
 line: [* pair! tuple!]
-</pre>
+```
 
-==Literal Commands==
+= Literal Commands =
 
 Literal commands are allowed as a variation of a normal command. This is used in special dialects such as DRAW, where a shape can be specified either absolute or relative. The relative shapes use literal words. No other processing of literals is done.
 
 So, for example:
 
-<pre>
+```rebol
 double 1 "a" => double 1 "a"
 'double 1 "a" => 'double 1 "a"
-</pre>
+```
 
-==Default Types==
+= Default Types =
 
 As noted above, the first word of the dialect can specify types that need no command keyword.
 
 For example, in the rich text dialect, you can write:
 
-<pre>
+```rebol
 [red "This text is red"]
-</pre>
+```
 
 This is allowed because both the red value (a tuple) and the string are defined as default types. Example may be:
 
-<pre>
+```rebol
 default: [tuple! string!]
-</pre>
+```
 
 When the above input is parsed, the result will be:
 
-<pre>
+```rebol
 [default 255.0.0 default "This text is red"]
-</pre>
+```
 
 Each default value is identified by the default word and each value is returned separately.
 
 Be sure to watch out for this potential problem:
 
-<pre>
+```rebol
 dialect: context [
     default: [string!]
     cmd: [string!]
 ]
-</pre>
+```
 
 This is a valid dialect, but if you input [cmd "test"] the result will always be to cmd, never to default. However, [cmd "test" "this"] will work fine.
 
-==Binding==
+= Binding =
 
 DELECT prefers to have its input block bound to the dialect. In that case, DELECT can operate faster because it can immediately recognize the commands and other keywords. For high performance dialects that use static inputs, the bind action is advised.
 
 When an input block is not bound (with BIND) to the dialect, DELECT will perform the bind operation during the parse (using just-in-time binding). The input block is modified with all keywords values rebound.
 
-==Optimizing Dialects==
+= Optimizing Dialects =
 
 The order of keywords and the datatypes within command blocks is important for performance. The difference in parse overhead can be ''an order of magnitude'' different for some parse combinations.
 
@@ -280,14 +280,14 @@ The general rules are:
 
 For example, write:
 
-<pre>
+```rebol
 play: [integer! pair! string!]
 stop: [word!]
-</pre>
+```
 
 if you expect play more often than stop, and you expect play integers more often than play strings.
 
-===Preparsing a Dialect===
+== Preparsing a Dialect ==
 
 For dialects where input blocks may be built by the user, and the arguments may be out of order, there is a benefit to preparsing the input.
 
@@ -295,7 +295,7 @@ When you preparse, you are checking the input for errors while at the same time 
 
 This is especially useful if you think that you will be reusing the same dialect input multiple times, such as in graphics or a GUI.
 
-==Errors==
+= Errors =
 
 Currently, an error in a dialect will cause an error to be thrown. Code can catch this error, and the argument value shows where the error occurred. 
 
