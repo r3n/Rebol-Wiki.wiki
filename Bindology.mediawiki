@@ -1,10 +1,10 @@
 '''Author: Ladislav Mecir'''
 
-== Acknowledgments ==
+= Acknowledgments =
 
 I would like to thank the men that influenced this article in some way. Those are especially Galt Barber, Brian D., Mark Dickson, Elan Goldman, Brian Hawley, Gregg Irwin, Thomas Jensen, Pierre Johnson, Holger Kruse, Volker Nitsch, Larry Palmiter, Patrick Philipot, Gabriele Santilli, Carl Sassenrath, Frank Sievertsen and Romano Paolo Tenca. Any errors are my copyright.
 
-== References ==
+= References =
 
 The code in this article was tested in Rebol/View 2.7.6.3.1. It is possible that other versions of the interpreter yield different results.
 
@@ -16,7 +16,7 @@ do http://www.rebol.org/download-a-script.r?script-name=contexts.r
 
 , which defines all functions from this article.
 
-== Word types ==
+= Word types =
 
 Rebol words like all Rebol values have type. Let's have a look at all available word types:
 
@@ -38,7 +38,7 @@ any-word? first ['rebol] ; == true
 any-word? first [/rebol] ; == true
 ```
 
-== Spelling ==
+= Spelling =
 
 Every word has got a spelling. The spelling of a word is a string and it is one of the properties the above example words have in common. We can obtain the spelling of a word using the TO-STRING function:
 
@@ -70,7 +70,7 @@ The reverse implication does not hold (since Rebol supports aliases). Neverthele
 
 Observation (SAME? and spelling): If two words are the same according to the SAME? function then they have got strict equal spelling.
 
-== Variables ==
+= Variables =
 
 A very important property of words is the ability to serve as variables (refer to Rebol values). To set a variable 'rebolution to refer to a Rebol string "uprising" we can pick one of the following:
 
@@ -179,13 +179,13 @@ same? word1 word2 ; == false
 equal? bind? word1 bind? word2 ; == false
 ```
 
-== The BIND function ==
+= The BIND function =
 
 When we need to get a word having the spelling and type a given WORDS word has and the context a given KNOWN-WORD has, we can use the BIND function.
 
 This is how the BIND function works:
 
-=== Binding to no context ===
+== Binding to no context ==
 
 Observation (Binding to no context): If the KNOWN-WORD has no context, BIND causes an error.
 
@@ -199,7 +199,7 @@ bind 'a a-word
 ** Near: bind 'a a-word
 ```
 
-=== Binding when the WORDS argument is a word ===
+== Binding when the WORDS argument is a word ==
 
 Observation (Effective bind): If it is possible, the BIND function yields a word having the spelling and type of the WORDS argument and the context of the KNOWN-WORD argument.
 
@@ -228,11 +228,11 @@ same? words result ; == true
 
 In this case BIND simply returned the WORDS word.
 
-=== Binding when the WORDS argument is a block ===
+== Binding when the WORDS argument is a block ==
 
 Observation (Binding block without copying): If the /COPY refinement isn't used, BIND replaces the elements of the block by results of their binding. There is one exception to this rule: BIND doesn't bind refinements contained in the block.
 
-== Aliases ==
+= Aliases =
 
 Definition (Aliases): Equal words that do not have strict equal spelling we call aliases.
 
@@ -321,7 +321,7 @@ aliases?: func [
 
 The alternative definition looks more complicated, but it is faster due to the fact that it does not need to manipulate strings.
 
-== Context words ==
+= Context words =
 
 The BIND? function allows us to find the context of a given word. The reverse task is a task to find all words that are in a given CONTEXT context. It can be done as follows:
 
@@ -346,7 +346,7 @@ bind? first first o ; == none
 in o 'rebol ; == rebol
 ```
 
-== The global context ==
+= The global context =
 
 Definition (Global context): The global context can be defined e.g. as follows:
 
@@ -387,7 +387,7 @@ bind? first make block! "unbound" ; == none
 bind? first first first make block! "[[unbound-too]]" ; == none
 ```
 
-== Local contexts ==
+= Local contexts =
 
 Definition (Local words/local variables): The words that are neither unbound nor global we call local words (local variables):
 
@@ -411,7 +411,7 @@ Observation (Enlarging local contexts): Local contexts aren't enlargeable.
 
 Observation (The result of the DIFFERENT-BINDING function): The result of the DIFFERENT-BINDING function as we defined it above is always a local word.
 
-== Computed binding ==
+= Computed binding =
 
 Let's observe the behaviour of the Rebol interpreter when evaluating an example code string:
 
@@ -518,14 +518,14 @@ The result (pasted here from the clipboard) is:
 
 The result proves that:
 
-*After the string to block conversion all words in the CODE-BLOCK were unbound
-*After the CODE-BLOCK was bound to the global context all words in the CODE-BLOCK were global
-*The first USE call replaced all words 'g and 'h from its body block and its subblock with local USE 1 words
-*The second USE call replaced the 'h in the innermost block with the local USE 2 word
+* After the string to block conversion all words in the CODE-BLOCK were unbound
+* After the CODE-BLOCK was bound to the global context all words in the CODE-BLOCK were global
+* The first USE call replaced all words 'g and 'h from its body block and its subblock with local USE 1 words
+* The second USE call replaced the 'h in the innermost block with the local USE 2 word
 
 Observation (Computed binding): During the interpretation the binding of Rebol words contained in the code is changed (i.e. the words are being replaced by words with different binding) until they are bound correctly and evaluated. That is why the creator of Rebol calls this behaviour "Computed binding".
 
-== Scope ==
+= Scope =
 
 It looks like we observed a "scope hierarchy" during the execution of the above Rebol code. As we have demonstrated, it was only a side effect of the computed binding.
 
@@ -550,7 +550,7 @@ equal? bind? first code-blk bind? second code-blk ; == false
 
 The CODE-BLK example demonstrates that for a code block there is no such thing as its "current context" in Rebol because in Rebol only individual words are associated with context.
 
-== The USE function ==
+= The USE function =
 
 To be as precise as possible we will write the description of the USE function behaviour in Rebol.
 
@@ -652,7 +652,7 @@ nm-use: func [
 ]
 ```
 
-== MAKE OBJECT! ==
+= MAKE OBJECT! =
 
 We need a function that evaluates the SPEC argument like MAKE OBJECT! does, which means that it has to catch  RETURN, THROW and BREAK:
 
@@ -729,7 +729,7 @@ f 1 ; == "OK"
 
 As you might have seen, the above code deep copies the BODY block before binding it to the context. Analogical bugs were discovered when the deep copying was not used when the FUNC function created Rebol functions.
 
-== MAKE PROTO ==
+= MAKE PROTO =
 
 This is a simulation of the situation when the MAKE function obtains a prototype of the object it has to create. First of all we need a special BIND-like function:
 
@@ -809,7 +809,7 @@ make-proto: function [
 ]
 ```
 
-== Functions with MAKE OBJECT!-like handling of local words ==
+= Functions with MAKE OBJECT!-like handling of local words =
 
 Before we try to model the function evaluation, we can ask whether we can use the same method of the local words handling as the CONTEXT function uses.
 
@@ -887,7 +887,7 @@ funcs: func [
 ]
 ```
 
-== Model of Rebol functions ==
+= Model of Rebol functions =
 
 Our model of Rebol functions will be a Rebol object FUNCTION!-MODEL having the appropriate attributes. The totally necessary attributes of Rebol functions are SPEC and BODY.
 
@@ -903,7 +903,7 @@ function!-model: make object! [
 ]
 ```
 
-=== Model of the FUNC function ===
+== Model of the FUNC function ==
 
 This function gets the SPEC and BODY attributes, creates a new FUNCTION!-MODEL and initializes it.
 
@@ -936,7 +936,7 @@ func-model: function [
 ]
 ```
 
-=== Model of the function call stack ===
+== Model of the function call stack ==
 
 The call stack is empty when the interpreter starts.
 
@@ -944,7 +944,7 @@ The call stack is empty when the interpreter starts.
 call-stack-model: make block! []
 ```
 
-=== Model of function evaluation ===
+== Model of function evaluation ==
 
 Our simulation begins when the values of the function arguments are collected and their types checked.
 
@@ -1042,7 +1042,7 @@ f-returning-bug: f-returning-x "BUG!"
 f-returning-ok ; == "BUG!"
 ```
 
-== Computed binding functions (Closures) ==
+= Computed binding functions (Closures) =
 
 As we have seen above Computed binding has got its merits while the Dynamic recursion patch isn't ideal. The results inspired me to implement the Computed binding functions and compare their behaviour with the behaviour of the Dynamic recursion patch functions.
 
