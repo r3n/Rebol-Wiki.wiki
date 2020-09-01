@@ -6,7 +6,7 @@ __toc__
 
 == Port Definition ==
 
-'''A port is an active instance of a [[schemes|scheme]].'''
+'''A [[ports|port]] is an active instance of a [[schemes|scheme]].'''
 
 For example, when you open a file, the system creates a port from the file scheme. The port keeps track of the I/O for that specific file, as well as specific information about the file, such as date, size, and current index position.
 
