@@ -36,7 +36,7 @@ WARNING: ''Various pages in this wiki may be obsolete.'' Your help is needed to 
 *[[Devices]] - native lower-level I/O
 *[[TCP_Port_Details|TCP Ports]] - details
 *[[TCP_Port_Examples|TCP Port Examples]]
-*[[Ports:_Synchronous_and_Asynchronous_Operations]]
+*[[Ports,_Synchronous_and_Asynchronous_Operations]]
 *[[Event_System]] - used by all ports
 
 ===Community Proposals for Enhancements===

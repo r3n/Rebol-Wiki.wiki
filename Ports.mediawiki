@@ -433,8 +433,8 @@ For asynchronous port operation, error handling can be a bit more complicated. '
 
 [[TCP Port Open Issue]] - a design decision that must be pointed out
 
-[[Ports: Synchronous and Asynchronous Operations]]
+[[Ports, Synchronous and Asynchronous Operations]]
 
-[[Ports: Error Handling]]
+[[Ports, Error Handling]]
 
 [[TCP Port Details]]

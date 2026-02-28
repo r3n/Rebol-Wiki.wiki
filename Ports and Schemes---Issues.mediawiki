@@ -114,13 +114,13 @@ What do you think?
 
 == Issue 7: Errors ==
 
-See [[Ports: Error Handling]]. See also Issue 2.
+See [[Ports, Error Handling]]. See also Issue 2.
 
 To be described on above page -[[User:Carl|Carl]] 13:02, 18 June 2007 (EDT)
 
 === Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
 
-See [[Ports: Error Handling]].
+See [[Ports, Error Handling]].
 
 == Issue 8: Code optimization: reduce the use of path! values in the code ==
 
@@ -288,7 +288,7 @@ In other words, just as a TCP protocol like HTTP deals with TCP data using AWAKE
 
 What this means for the implementation of a protocol like HTTP is that the designer must expect that the HTTP AWAKE (not the internal TCP AWAKE) may be overwritten by a user's own AWAKE.
 
-It is not required that we support streaming using the other two port access methods (#1 or #2) in [[Ports: Usage Models]].
+It is not required that we support streaming using the other two port access methods (#1 or #2) in [[Ports, Usage Models]].
 
 === Solution: [[User:Gabriele|Gabriele]] 04:02, 25 June 2007 (EDT) ===
 
